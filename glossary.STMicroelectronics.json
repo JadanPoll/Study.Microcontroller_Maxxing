@@ -1,0 +1,1066 @@
+{
+  "schema": 1,
+  "domain": "Embedded.Microcontrollers.STMicroelectronics",
+  "sources": [
+    "https://github.com/STMicroelectronics/STM32CubeH7",
+    "https://github.com/STMicroelectronics/stm32h7xx-hal-driver",
+    "https://github.com/STMicroelectronics/cmsis-device-h7",
+    "https://github.com/STMicroelectronics/STM32Cube_MCU_Overall_Offer/blob/master/STM32Cube_HAL1_Offer.md",
+    "https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html",
+    "https://www.st.com/resource/en/application_note/dm00272913-level-1-cache-on-stm32f7-series-and-stm32h7-series-stmicroelectronics.pdf",
+    "https://www.st.com/resource/en/application_note/an5224-stm32-dmamux-the-dma-request-router-stmicroelectronics.pdf"
+  ],
+  "terms": [
+    {
+      "id": "mcu-stm32",
+      "label": "STM32",
+      "grade": 1,
+      "category": "Recognition",
+      "aliases": [],
+      "scope": "STM32",
+      "related_ids": [
+        "mcu-stm-st",
+        "mcu-stm-cube",
+        "mcu-stm-hal",
+        "mcu-stm-ll",
+        "mcu-stm-cmsis-device",
+        "mcu-stm-nucleo"
+      ]
+    },
+    {
+      "id": "mcu-bsrr",
+      "label": "STM32 BSRR",
+      "grade": 3,
+      "category": "Registers and clocks",
+      "aliases": [
+        "BSRR",
+        "GPIOx_BSRR"
+      ],
+      "description": "GPIO bit set/reset register allows selected output bits to change without reading the output register first.",
+      "related_ids": [
+        "mcu-rmw",
+        "mcu-w1c",
+        "mcu-gpio-mode",
+        "mcu-stm-afr",
+        "mcu-pinmux"
+      ],
+      "scope": "STM32"
+    },
+    {
+      "id": "mcu-rcc",
+      "label": "RCC",
+      "grade": 3,
+      "category": "Registers and clocks",
+      "aliases": [
+        "reset and clock control"
+      ],
+      "description": "STM32 clock/reset controller; exact registers differ by family.",
+      "scope": "STM32",
+      "related_ids": [
+        "mcu-stm-cubemx",
+        "mcu-stm-sysclock",
+        "mcu-stm-msp",
+        "mcu-stm-stlink"
+      ]
+    },
+    {
+      "id": "mcu-gpio-mode",
+      "label": "GPIO mode register",
+      "grade": 2,
+      "category": "Registers and clocks",
+      "aliases": [
+        "MODER"
+      ],
+      "description": "Selects input, output, alternate function or analog modes on supported STM32 families.",
+      "scope": "STM32",
+      "related_ids": [
+        "mcu-bsrr",
+        "mcu-stm-afr",
+        "mcu-pinmux",
+        "mcu-rmw"
+      ]
+    },
+    {
+      "id": "mcu-dmamux",
+      "label": "DMAMUX",
+      "grade": 4,
+      "category": "Timing and acquisition",
+      "aliases": [
+        "DMA multiplexer"
+      ],
+      "description": "Routes peripheral DMA requests to DMA channels on supported devices.",
+      "scope": "STM32",
+      "related_ids": [
+        "mcu-timer-trigger",
+        "mcu-stm-trgo",
+        "mcu-stm-adc-extsel",
+        "mcu-stm-adc-regular",
+        "mcu-dma-circular",
+        "mcu-stm-dma-req"
+      ]
+    },
+    {
+      "id": "mcu-stm-st",
+      "label": "STMicroelectronics",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Ecosystem and workflow",
+      "aliases": [
+        "STMicroelectronics"
+      ],
+      "description": "Manufacturer of the STM32 microcontroller families; its public repositories expose device headers, drivers and board examples.",
+      "related_ids": [
+        "mcu-stm32",
+        "mcu-stm-cube",
+        "mcu-stm-hal",
+        "mcu-stm-ll",
+        "mcu-stm-cmsis-device",
+        "mcu-stm-nucleo"
+      ]
+    },
+    {
+      "id": "mcu-stm-cube",
+      "label": "STM32Cube",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Ecosystem and workflow",
+      "aliases": [
+        "STM32Cube MCU package"
+      ],
+      "description": "Family-specific distribution of drivers, middleware, device headers and board examples.",
+      "related_ids": [
+        "mcu-stm32",
+        "mcu-stm-st",
+        "mcu-stm-hal",
+        "mcu-stm-ll",
+        "mcu-stm-cmsis-device",
+        "mcu-stm-nucleo"
+      ],
+      "notes": "**Source tour:** [STM32CubeH7](https://github.com/STMicroelectronics/STM32CubeH7) → `Drivers` → `Projects` → an example for the exact board. Compare the [HAL/LL driver repository](https://github.com/STMicroelectronics/stm32h7xx-hal-driver) and [CMSIS device headers](https://github.com/STMicroelectronics/cmsis-device-h7). Identify the startup file, linker script, initialization, and peripheral register writes."
+    },
+    {
+      "id": "mcu-stm-cubemx",
+      "label": "STM32CubeMX",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Ecosystem and workflow",
+      "aliases": [
+        "CubeMX",
+        ".ioc"
+      ],
+      "description": "Pin, clock and peripheral configuration tool; generated initialization is inspectable C rather than a substitute for reading the device manual.",
+      "related_ids": [
+        "mcu-stm-sysclock",
+        "mcu-rcc",
+        "mcu-stm-msp",
+        "mcu-stm-stlink"
+      ]
+    },
+    {
+      "id": "mcu-stm-cubeide",
+      "label": "STM32CubeIDE",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Ecosystem and workflow",
+      "aliases": [
+        "CubeIDE"
+      ],
+      "description": "IDE integrating editing, toolchain and debugging workflows for STM32."
+    },
+    {
+      "id": "mcu-stm-cubeprog",
+      "label": "STM32CubeProgrammer",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Ecosystem and workflow",
+      "aliases": [
+        "CubeProgrammer",
+        "STM32_Programmer_CLI"
+      ],
+      "description": "Programming utility supporting documented debug and bootloader interfaces for supported devices."
+    },
+    {
+      "id": "mcu-stm-hal",
+      "label": "STM32 HAL",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Ecosystem and workflow",
+      "aliases": [
+        "HAL driver",
+        "HAL_Init",
+        "stm32h7xx_hal_driver"
+      ],
+      "description": "Peripheral abstraction layer with polling, interrupt and DMA interfaces; inspect the implementation to understand state and callback behavior.",
+      "related_ids": [
+        "mcu-stm32",
+        "mcu-stm-st",
+        "mcu-stm-cube",
+        "mcu-stm-ll",
+        "mcu-stm-cmsis-device",
+        "mcu-stm-nucleo"
+      ]
+    },
+    {
+      "id": "mcu-stm-ll",
+      "label": "STM32 LL",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Ecosystem and workflow",
+      "aliases": [
+        "LL driver",
+        "low layer driver"
+      ],
+      "description": "Low-layer APIs expose peripheral operations closer to register programming than the HAL; availability depends on device family.",
+      "related_ids": [
+        "mcu-stm32",
+        "mcu-stm-st",
+        "mcu-stm-cube",
+        "mcu-stm-hal",
+        "mcu-stm-cmsis-device",
+        "mcu-stm-nucleo"
+      ]
+    },
+    {
+      "id": "mcu-stm-cmsis-device",
+      "label": "STM32 CMSIS device header",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Ecosystem and workflow",
+      "aliases": [
+        "cmsis-device-h7",
+        "stm32h7xx.h"
+      ],
+      "description": "Device-specific register layouts, interrupt numbers and bit masks connect peripheral addresses in the reference manual to C definitions.",
+      "related_ids": [
+        "mcu-stm32",
+        "mcu-stm-st",
+        "mcu-stm-cube",
+        "mcu-stm-hal",
+        "mcu-stm-ll",
+        "mcu-stm-nucleo"
+      ]
+    },
+    {
+      "id": "mcu-stm-msp",
+      "label": "HAL MSP initialization",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Ecosystem and workflow",
+      "aliases": [
+        "HAL_MspInit",
+        "HAL_ADC_MspInit",
+        "HAL_TIM_MspPostInit"
+      ],
+      "description": "HAL board-support initialization hooks commonly configure clocks, pins, DMA and NVIC resources needed by a peripheral.",
+      "related_ids": [
+        "mcu-stm-cubemx",
+        "mcu-stm-sysclock",
+        "mcu-rcc",
+        "mcu-stm-stlink"
+      ]
+    },
+    {
+      "id": "mcu-stm-handle",
+      "label": "HAL peripheral handle",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Ecosystem and workflow",
+      "aliases": [
+        "ADC_HandleTypeDef",
+        "TIM_HandleTypeDef",
+        "DMA_HandleTypeDef"
+      ],
+      "description": "C structure holding peripheral instance, configuration, state and associated driver context."
+    },
+    {
+      "id": "mcu-stm-callback",
+      "label": "HAL completion callback",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Ecosystem and workflow",
+      "aliases": [
+        "HAL_ADC_ConvCpltCallback",
+        "HAL_TIM_PeriodElapsedCallback"
+      ],
+      "description": "Driver completion hook invoked through a configured interrupt or DMA path; inspect the IRQ handler to confirm control flow."
+    },
+    {
+      "id": "mcu-stm-nucleo",
+      "label": "STM32 Nucleo",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Ecosystem and workflow",
+      "aliases": [
+        "NUCLEO"
+      ],
+      "description": "Development-board family exposing an STM32 device and usually an onboard debug probe.",
+      "related_ids": [
+        "mcu-stm32",
+        "mcu-stm-st",
+        "mcu-stm-cube",
+        "mcu-stm-hal",
+        "mcu-stm-ll",
+        "mcu-stm-cmsis-device"
+      ]
+    },
+    {
+      "id": "mcu-stm-stlink",
+      "label": "ST-LINK",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Ecosystem and workflow",
+      "aliases": [
+        "STLink",
+        "ST-LINK/V3"
+      ],
+      "description": "ST debug probe used to program and inspect supported targets over debug interfaces.",
+      "related_ids": [
+        "mcu-stm-cubemx",
+        "mcu-stm-sysclock",
+        "mcu-rcc",
+        "mcu-stm-msp"
+      ]
+    },
+    {
+      "id": "mcu-stm-svd",
+      "label": "CMSIS-SVD peripheral description",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Ecosystem and workflow",
+      "aliases": [
+        "SVD file"
+      ],
+      "description": "Machine-readable peripheral/register layout used by debugger register views; compare against the exact reference manual and revision."
+    },
+    {
+      "id": "mcu-stm-errata",
+      "label": "STM32 device errata",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Ecosystem and workflow",
+      "aliases": [
+        "errata sheet"
+      ],
+      "description": "Device- and silicon-revision-specific limitations; check alongside datasheet and reference manual when observed behavior diverges."
+    },
+    {
+      "id": "mcu-stm-pll",
+      "label": "STM32 PLL configuration",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Clocks, reset and GPIO",
+      "aliases": [
+        "PLL configuration",
+        "PLLM",
+        "PLLN"
+      ],
+      "description": "Derives internal clocks from an input oscillator; validate the VCO and output frequency constraints for the chosen device."
+    },
+    {
+      "id": "mcu-stm-hsi",
+      "label": "HSI oscillator",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Clocks, reset and GPIO",
+      "aliases": [
+        "HSI"
+      ],
+      "description": "Internal high-speed oscillator; frequency, accuracy and availability vary by family."
+    },
+    {
+      "id": "mcu-stm-hse",
+      "label": "HSE oscillator",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Clocks, reset and GPIO",
+      "aliases": [
+        "HSE"
+      ],
+      "description": "External high-speed clock source; board oscillator and bypass configuration must match hardware."
+    },
+    {
+      "id": "mcu-stm-lse",
+      "label": "LSE oscillator",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Clocks, reset and GPIO",
+      "aliases": [
+        "LSE"
+      ],
+      "description": "Low-speed external oscillator commonly used for accurate RTC timing."
+    },
+    {
+      "id": "mcu-stm-apb",
+      "label": "APB prescaler",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Clocks, reset and GPIO",
+      "aliases": [
+        "PCLK",
+        "APB clock"
+      ],
+      "description": "Divides the bus clock; timer clock derivation may differ from the peripheral bus frequency."
+    },
+    {
+      "id": "mcu-stm-sysclock",
+      "label": "SystemClock_Config",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Clocks, reset and GPIO",
+      "aliases": [
+        "SystemClock_Config()"
+      ],
+      "description": "Common Cube-generated function configuring oscillators, PLLs, clock muxes and prescalers.",
+      "related_ids": [
+        "mcu-stm-cubemx",
+        "mcu-rcc",
+        "mcu-stm-msp",
+        "mcu-stm-stlink"
+      ]
+    },
+    {
+      "id": "mcu-stm-vos",
+      "label": "voltage scaling",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Clocks, reset and GPIO",
+      "aliases": [
+        "VOS",
+        "PWR voltage scaling"
+      ],
+      "description": "Selects an internal regulator operating point; maximum clock and flash settings depend on voltage scale and device."
+    },
+    {
+      "id": "mcu-stm-afr",
+      "label": "GPIO alternate function register",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Clocks, reset and GPIO",
+      "aliases": [
+        "AFR",
+        "GPIOx_AFR",
+        "AFRL",
+        "AFRH"
+      ],
+      "description": "Selects peripheral routing for pins configured in alternate-function mode on supported families.",
+      "related_ids": [
+        "mcu-bsrr",
+        "mcu-gpio-mode",
+        "mcu-pinmux",
+        "mcu-rmw"
+      ]
+    },
+    {
+      "id": "mcu-stm-otyper",
+      "label": "GPIO output type register",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Clocks, reset and GPIO",
+      "aliases": [
+        "OTYPER"
+      ],
+      "description": "Selects push-pull or open-drain output behavior on devices using this GPIO register layout."
+    },
+    {
+      "id": "mcu-stm-pupdr",
+      "label": "GPIO pull-up/pull-down register",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Clocks, reset and GPIO",
+      "aliases": [
+        "PUPDR"
+      ],
+      "description": "Configures internal pin bias resistors on supported STM32 families."
+    },
+    {
+      "id": "mcu-stm-exti",
+      "label": "EXTI",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Clocks, reset and GPIO",
+      "aliases": [
+        "external interrupt controller",
+        "EXTI line"
+      ],
+      "description": "Routes selected external and internal events to interrupt or event mechanisms; line mapping and pending registers vary by family."
+    },
+    {
+      "id": "mcu-stm-syscfg",
+      "label": "SYSCFG",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Clocks, reset and GPIO",
+      "aliases": [
+        "system configuration controller"
+      ],
+      "description": "Controls device-specific system routing and configuration, including EXTI mapping on many STM32 families."
+    },
+    {
+      "id": "mcu-stm-option-bytes",
+      "label": "STM32 option bytes",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Clocks, reset and GPIO",
+      "aliases": [
+        "option bytes"
+      ],
+      "description": "Nonvolatile device configuration governing supported boot, protection or watchdog features; consult exact programming documentation."
+    },
+    {
+      "id": "mcu-stm-rdp",
+      "label": "readout protection",
+      "grade": 4,
+      "scope": "STM32",
+      "category": "Clocks, reset and GPIO",
+      "aliases": [
+        "RDP"
+      ],
+      "description": "Device security setting controlling read access and debug behavior. Transitions may erase flash or be irreversible on some devices; verify part-specific rules before changing it."
+    },
+    {
+      "id": "mcu-stm-tim-cr1",
+      "label": "TIMx_CR1",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Timers and peripheral interconnect",
+      "aliases": [
+        "TIM_CR1",
+        "CEN"
+      ],
+      "description": "Timer control register commonly containing counter-enable and update behavior configuration."
+    },
+    {
+      "id": "mcu-stm-tim-psc",
+      "label": "TIMx_PSC",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Timers and peripheral interconnect",
+      "aliases": [
+        "TIM_PSC"
+      ],
+      "description": "STM32 timer prescaler register; inspect when the written value transfers to the active divider."
+    },
+    {
+      "id": "mcu-stm-tim-arr",
+      "label": "TIMx_ARR",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Timers and peripheral interconnect",
+      "aliases": [
+        "TIM_ARR"
+      ],
+      "description": "Auto-reload register specifying the period/count limit; preload configuration changes when writes become active.",
+      "related_ids": [
+        "mcu-stm-tim-preload",
+        "mcu-stm-tim-update",
+        "mcu-stm-tim-ccr"
+      ]
+    },
+    {
+      "id": "mcu-stm-tim-ccr",
+      "label": "TIMx_CCR",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Timers and peripheral interconnect",
+      "aliases": [
+        "TIM_CCR",
+        "CCR1",
+        "CCR2"
+      ],
+      "description": "Capture/compare register used to timestamp edges or schedule compare events.",
+      "related_ids": [
+        "mcu-stm-tim-preload",
+        "mcu-stm-tim-update",
+        "mcu-stm-tim-arr"
+      ]
+    },
+    {
+      "id": "mcu-stm-tim-update",
+      "label": "timer update event",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Timers and peripheral interconnect",
+      "aliases": [
+        "UEV",
+        "TIM_EGR",
+        "UG"
+      ],
+      "description": "Timer update mechanism transfers buffered values and can generate interrupt, DMA or trigger events depending on configuration.",
+      "related_ids": [
+        "mcu-stm-tim-preload",
+        "mcu-stm-tim-arr",
+        "mcu-stm-tim-ccr"
+      ]
+    },
+    {
+      "id": "mcu-stm-tim-preload",
+      "label": "timer preload register",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Timers and peripheral interconnect",
+      "aliases": [
+        "ARPE",
+        "OCxPE"
+      ],
+      "description": "Buffers period or compare changes until a designated update boundary to prevent unwanted mid-cycle changes.",
+      "related_ids": [
+        "mcu-stm-tim-update",
+        "mcu-stm-tim-arr",
+        "mcu-stm-tim-ccr"
+      ]
+    },
+    {
+      "id": "mcu-stm-trgo",
+      "label": "TIM TRGO",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Timers and peripheral interconnect",
+      "aliases": [
+        "TRGO",
+        "master mode selection"
+      ],
+      "description": "A selected timer event exported as a trigger output to supported internal peripherals.",
+      "related_ids": [
+        "mcu-timer-trigger",
+        "mcu-stm-adc-extsel",
+        "mcu-stm-adc-regular",
+        "mcu-dma-circular",
+        "mcu-dmamux",
+        "mcu-stm-dma-req"
+      ],
+      "notes": "**Demonstration:** compare software-triggered ADC with timer TRGO → ADC external trigger → DMA circular buffer. Use a timer output or GPIO marker and a logic analyzer to quantify timing. Reference the exact device's trigger table."
+    },
+    {
+      "id": "mcu-stm-itr",
+      "label": "timer internal trigger",
+      "grade": 4,
+      "scope": "STM32",
+      "category": "Timers and peripheral interconnect",
+      "aliases": [
+        "ITR",
+        "TIMx ITR"
+      ],
+      "description": "Internal routing between timers; exact master/slave connections depend on the device."
+    },
+    {
+      "id": "mcu-stm-slave-mode",
+      "label": "timer slave mode",
+      "grade": 4,
+      "scope": "STM32",
+      "category": "Timers and peripheral interconnect",
+      "aliases": [
+        "SMS",
+        "TIM_SMCR"
+      ],
+      "description": "Makes counter behavior respond to a selected trigger, enabling synchronization, gating or external-clock modes."
+    },
+    {
+      "id": "mcu-stm-bdtr",
+      "label": "TIM break and dead-time register",
+      "grade": 4,
+      "scope": "STM32",
+      "category": "Timers and peripheral interconnect",
+      "aliases": [
+        "BDTR",
+        "MOE"
+      ],
+      "description": "Advanced timer configuration for output gating, dead time and break handling; verify safe output defaults for power-stage applications."
+    },
+    {
+      "id": "mcu-stm-complementary",
+      "label": "complementary PWM",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Timers and peripheral interconnect",
+      "aliases": [
+        "PWM complementary output"
+      ],
+      "description": "Paired timer outputs with configurable timing, often used in motor control or power conversion."
+    },
+    {
+      "id": "mcu-stm-encoder-mode",
+      "label": "STM32 timer encoder mode",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Timers and peripheral interconnect",
+      "aliases": [
+        "TIM encoder interface"
+      ],
+      "description": "Timer counts quadrature encoder transitions using supported channels and input filters."
+    },
+    {
+      "id": "mcu-stm-adc-regular",
+      "label": "ADC regular conversion group",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "ADC and DMA",
+      "aliases": [
+        "regular sequence",
+        "SQR"
+      ],
+      "description": "Normal ADC conversion sequence; ranks define conversion ordering on supported devices.",
+      "related_ids": [
+        "mcu-timer-trigger",
+        "mcu-stm-trgo",
+        "mcu-stm-adc-extsel",
+        "mcu-dma-circular",
+        "mcu-dmamux",
+        "mcu-stm-dma-req"
+      ]
+    },
+    {
+      "id": "mcu-stm-adc-injected",
+      "label": "ADC injected conversion group",
+      "grade": 4,
+      "scope": "STM32",
+      "category": "ADC and DMA",
+      "aliases": [
+        "injected channel",
+        "JSQR"
+      ],
+      "description": "Separate conversion group on supported ADCs, useful for tightly timed measurements; arbitration with regular conversions is device-specific."
+    },
+    {
+      "id": "mcu-stm-adc-cal",
+      "label": "STM32 ADC calibration",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "ADC and DMA",
+      "aliases": [
+        "HAL_ADCEx_Calibration_Start"
+      ],
+      "description": "Runs hardware-supported calibration to reduce specified conversion errors; follow power-up and operating-mode prerequisites."
+    },
+    {
+      "id": "mcu-stm-adc-extsel",
+      "label": "ADC external trigger selection",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "ADC and DMA",
+      "aliases": [
+        "EXTSEL",
+        "EXTEN"
+      ],
+      "description": "Selects an internal or external event and trigger edge for ADC conversion on supported devices.",
+      "related_ids": [
+        "mcu-timer-trigger",
+        "mcu-stm-trgo",
+        "mcu-stm-adc-regular",
+        "mcu-dma-circular",
+        "mcu-dmamux",
+        "mcu-stm-dma-req"
+      ]
+    },
+    {
+      "id": "mcu-stm-adc-sampling",
+      "label": "ADC sample time register",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "ADC and DMA",
+      "aliases": [
+        "SMPR",
+        "ADC sampling cycles"
+      ],
+      "description": "Configures acquisition duration per channel or group; source impedance and sampling capacitance constrain accuracy."
+    },
+    {
+      "id": "mcu-stm-adc-ovr",
+      "label": "ADC overrun flag",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "ADC and DMA",
+      "aliases": [
+        "OVR",
+        "ADC_ISR_OVR"
+      ],
+      "description": "Signals loss or replacement of unread conversion data; inspect configured overrun behavior before clearing."
+    },
+    {
+      "id": "mcu-stm-dma-req",
+      "label": "DMA request mapping",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "ADC and DMA",
+      "aliases": [
+        "DMA request ID",
+        "DMA_REQUEST_ADC1"
+      ],
+      "description": "Maps a peripheral event to a DMA request/channel according to device-specific routing tables.",
+      "related_ids": [
+        "mcu-timer-trigger",
+        "mcu-stm-trgo",
+        "mcu-stm-adc-extsel",
+        "mcu-stm-adc-regular",
+        "mcu-dma-circular",
+        "mcu-dmamux"
+      ]
+    },
+    {
+      "id": "mcu-stm-dmamux-rg",
+      "label": "DMAMUX request generator",
+      "grade": 4,
+      "scope": "STM32",
+      "category": "ADC and DMA",
+      "aliases": [
+        "DMAMUX RG"
+      ],
+      "description": "Creates DMA requests from selected trigger signals on supported devices, even for some event sources without native DMA requests.",
+      "notes": "[ST AN5224](https://www.st.com/resource/en/application_note/an5224-stm32-dmamux-the-dma-request-router-stmicroelectronics.pdf) explains the request routing and generation mechanisms; find a corresponding example for the selected part."
+    },
+    {
+      "id": "mcu-stm-dmamux-sync",
+      "label": "DMAMUX synchronization",
+      "grade": 4,
+      "scope": "STM32",
+      "category": "ADC and DMA",
+      "aliases": [
+        "DMAMUX sync"
+      ],
+      "description": "Gates or synchronizes DMA requests using a selected synchronization input; request counts and overrun behavior matter."
+    },
+    {
+      "id": "mcu-stm-dma-ndtr",
+      "label": "DMA transfer count register",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "ADC and DMA",
+      "aliases": [
+        "NDTR",
+        "CNDTR"
+      ],
+      "description": "Tracks remaining data items on applicable DMA controllers; useful for observing circular transfer progress.",
+      "related_ids": [
+        "mcu-stm-dma-ht-tc",
+        "mcu-half-transfer",
+        "mcu-double-buffer"
+      ]
+    },
+    {
+      "id": "mcu-stm-dma-width",
+      "label": "DMA transfer data width",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "ADC and DMA",
+      "aliases": [
+        "PSIZE",
+        "MSIZE",
+        "DMA data alignment"
+      ],
+      "description": "Controls peripheral and memory access widths; match them to the register, data type and controller capabilities."
+    },
+    {
+      "id": "mcu-stm-dma-ht-tc",
+      "label": "DMA half-transfer and transfer-complete flags",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "ADC and DMA",
+      "aliases": [
+        "HTIF",
+        "TCIF",
+        "HAL_ADC_ConvHalfCpltCallback"
+      ],
+      "description": "Buffer progress events used to schedule consuming data without waiting for an entire circular buffer.",
+      "related_ids": [
+        "mcu-half-transfer",
+        "mcu-stm-dma-ndtr",
+        "mcu-double-buffer"
+      ]
+    },
+    {
+      "id": "mcu-stm-dma-te",
+      "label": "DMA transfer error",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "ADC and DMA",
+      "aliases": [
+        "TEIF",
+        "DMA error flag"
+      ],
+      "description": "Indicates a controller-detected transfer failure; examine addressing, access permissions, bus reachability and configuration."
+    },
+    {
+      "id": "mcu-stm-h7",
+      "label": "STM32H7",
+      "grade": 1,
+      "scope": "STM32.H7",
+      "category": "H7 memory and cache",
+      "aliases": [
+        "STM32CubeH7",
+        "STM32H743",
+        "STM32H745",
+        "STM32H735"
+      ],
+      "description": "High-performance STM32 family; memory domains, DMA controllers and core configurations vary by device.",
+      "related_ids": [
+        "mcu-stm-d1-d2-d3",
+        "mcu-stm-axi-sram",
+        "mcu-stm-dtcm",
+        "mcu-stm-mdma",
+        "mcu-stm-mpu-dma"
+      ]
+    },
+    {
+      "id": "mcu-stm-d1-d2-d3",
+      "label": "STM32H7 memory domains",
+      "grade": 4,
+      "scope": "STM32.H7",
+      "category": "H7 memory and cache",
+      "aliases": [
+        "D1 domain",
+        "D2 domain",
+        "D3 domain"
+      ],
+      "description": "Some H7 devices partition memory and peripherals across domains; access paths and clocks influence latency and DMA reachability.",
+      "related_ids": [
+        "mcu-stm-h7",
+        "mcu-stm-axi-sram",
+        "mcu-stm-dtcm",
+        "mcu-stm-mdma",
+        "mcu-stm-mpu-dma"
+      ]
+    },
+    {
+      "id": "mcu-stm-axi-sram",
+      "label": "AXI SRAM",
+      "grade": 3,
+      "scope": "STM32.H7",
+      "category": "H7 memory and cache",
+      "aliases": [
+        "AXI SRAM bank"
+      ],
+      "description": "SRAM on an AXI interconnect in applicable H7 parts; check which DMA masters can reach the selected address.",
+      "related_ids": [
+        "mcu-stm-h7",
+        "mcu-stm-d1-d2-d3",
+        "mcu-stm-dtcm",
+        "mcu-stm-mdma",
+        "mcu-stm-mpu-dma"
+      ]
+    },
+    {
+      "id": "mcu-stm-dtcm",
+      "label": "DTCM RAM",
+      "grade": 3,
+      "scope": "STM32.H7",
+      "category": "H7 memory and cache",
+      "aliases": [
+        "DTCM",
+        "data tightly coupled memory"
+      ],
+      "description": "CPU-local data memory on supported Cortex-M7 devices; common DMA controllers cannot reach every TCM region.",
+      "related_ids": [
+        "mcu-stm-h7",
+        "mcu-stm-d1-d2-d3",
+        "mcu-stm-axi-sram",
+        "mcu-stm-mdma",
+        "mcu-stm-mpu-dma"
+      ]
+    },
+    {
+      "id": "mcu-stm-itcm",
+      "label": "ITCM RAM",
+      "grade": 3,
+      "scope": "STM32.H7",
+      "category": "H7 memory and cache",
+      "aliases": [
+        "ITCM",
+        "instruction tightly coupled memory"
+      ],
+      "description": "CPU-local instruction memory; use appropriate linker and startup placement when executing code from it."
+    },
+    {
+      "id": "mcu-stm-mdma",
+      "label": "MDMA",
+      "grade": 4,
+      "scope": "STM32.H7",
+      "category": "H7 memory and cache",
+      "aliases": [
+        "master DMA"
+      ],
+      "description": "Additional DMA engine on some H7 devices with distinct capabilities and bus access; consult the selected part's interconnect matrix.",
+      "related_ids": [
+        "mcu-stm-h7",
+        "mcu-stm-d1-d2-d3",
+        "mcu-stm-axi-sram",
+        "mcu-stm-dtcm",
+        "mcu-stm-mpu-dma"
+      ]
+    },
+    {
+      "id": "mcu-stm-bdma",
+      "label": "BDMA",
+      "grade": 4,
+      "scope": "STM32.H7",
+      "category": "H7 memory and cache",
+      "aliases": [
+        "basic DMA"
+      ],
+      "description": "DMA engine associated with particular memory/peripheral domains on some H7 parts."
+    },
+    {
+      "id": "mcu-stm-mpu-dma",
+      "label": "STM32H7 MPU DMA buffer region",
+      "grade": 4,
+      "scope": "STM32.H7",
+      "category": "H7 memory and cache",
+      "aliases": [
+        "MPU_Config",
+        "non-cacheable DMA buffer"
+      ],
+      "description": "A memory-protection-unit region can configure cache attributes for appropriately aligned and reachable buffers; placement and memory attributes are separate concerns.",
+      "related_ids": [
+        "mcu-stm-h7",
+        "mcu-stm-d1-d2-d3",
+        "mcu-stm-axi-sram",
+        "mcu-stm-dtcm",
+        "mcu-stm-mdma",
+        "mcu-cache-clean",
+        "mcu-cache-invalidate",
+        "mcu-stm-scb-clean",
+        "mcu-stm-scb-invalidate"
+      ],
+      "notes": "**Investigation:** on a cache-equipped supported board, compare a DMA buffer placed in reachable SRAM with explicit cache maintenance versus a correctly configured non-cacheable MPU region. Check the linker map, actual address, alignment and measured transfer integrity. [ST AN4839](https://www.st.com/resource/en/application_note/dm00272913-level-1-cache-on-stm32f7-series-and-stm32h7-series-stmicroelectronics.pdf)."
+    },
+    {
+      "id": "mcu-stm-scb-clean",
+      "label": "SCB_CleanDCache_by_Addr",
+      "grade": 4,
+      "scope": "STM32.H7",
+      "category": "H7 memory and cache",
+      "aliases": [],
+      "description": "CMSIS cache-maintenance operation used where a noncoherent device must observe CPU-written data. Respect alignment, buffer ownership and implementation requirements.",
+      "related_ids": [
+        "mcu-cache-clean",
+        "mcu-cache-invalidate",
+        "mcu-stm-scb-invalidate",
+        "mcu-stm-mpu-dma"
+      ]
+    },
+    {
+      "id": "mcu-stm-scb-invalidate",
+      "label": "SCB_InvalidateDCache_by_Addr",
+      "grade": 4,
+      "scope": "STM32.H7",
+      "category": "H7 memory and cache",
+      "aliases": [],
+      "description": "CMSIS operation for discarding stale cached lines before the CPU observes DMA-written data; avoid losing dirty data in shared cache lines.",
+      "related_ids": [
+        "mcu-cache-clean",
+        "mcu-cache-invalidate",
+        "mcu-stm-scb-clean",
+        "mcu-stm-mpu-dma"
+      ]
+    },
+    {
+      "id": "mcu-stm-hsem",
+      "label": "hardware semaphore",
+      "grade": 4,
+      "scope": "STM32.H7",
+      "category": "H7 memory and cache",
+      "aliases": [
+        "HSEM"
+      ],
+      "description": "Hardware synchronization peripheral on supported dual-core STM32 devices; shared-memory ordering and notification require an explicit protocol."
+    }
+  ]
+}
