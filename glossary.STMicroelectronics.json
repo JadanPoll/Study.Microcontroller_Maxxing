@@ -8,7 +8,8 @@
     "https://github.com/STMicroelectronics/STM32Cube_MCU_Overall_Offer/blob/master/STM32Cube_HAL1_Offer.md",
     "https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html",
     "https://www.st.com/resource/en/application_note/dm00272913-level-1-cache-on-stm32f7-series-and-stm32h7-series-stmicroelectronics.pdf",
-    "https://www.st.com/resource/en/application_note/an5224-stm32-dmamux-the-dma-request-router-stmicroelectronics.pdf"
+    "https://www.st.com/resource/en/application_note/an5224-stm32-dmamux-the-dma-request-router-stmicroelectronics.pdf",
+    "https://grokipedia.com/page/STM32"
   ],
   "terms": [
     {
@@ -34,7 +35,8 @@
       "category": "Registers and clocks",
       "aliases": [
         "BSRR",
-        "GPIOx_BSRR"
+        "GPIOx_BSRR",
+        "bit set/reset register"
       ],
       "description": "GPIO bit set/reset register allows selected output bits to change without reading the output register first.",
       "related_ids": [
@@ -188,7 +190,9 @@
       "aliases": [
         "HAL driver",
         "HAL_Init",
-        "stm32h7xx_hal_driver"
+        "stm32h7xx_hal_driver",
+        "Hardware Abstraction Layer",
+        "HAL drivers"
       ],
       "description": "Peripheral abstraction layer with polling, interrupt and DMA interfaces; inspect the implementation to understand state and callback behavior.",
       "related_ids": [
@@ -208,7 +212,9 @@
       "category": "Ecosystem and workflow",
       "aliases": [
         "LL driver",
-        "low layer driver"
+        "low layer driver",
+        "Low-Layer drivers",
+        "LL drivers"
       ],
       "description": "Low-layer APIs expose peripheral operations closer to register programming than the HAL; availability depends on device family.",
       "related_ids": [
@@ -318,7 +324,11 @@
         "mcu-stm-cubemx",
         "mcu-stm-sysclock",
         "mcu-rcc",
-        "mcu-stm-msp"
+        "mcu-stm-msp",
+        "mcu-survey-serial-wire-output",
+        "mcu-survey-embedded-trace-macrocell",
+        "mcu-survey-j-link",
+        "mcu-survey-black-magic-probe"
       ]
     },
     {
@@ -341,7 +351,13 @@
       "aliases": [
         "errata sheet"
       ],
-      "description": "Device- and silicon-revision-specific limitations; check alongside datasheet and reference manual when observed behavior diverges."
+      "description": "Device- and silicon-revision-specific limitations; check alongside datasheet and reference manual when observed behavior diverges.",
+      "related_ids": [
+        "mcu-survey-stm32-reference-manual",
+        "mcu-survey-stm32-datasheet",
+        "mcu-survey-stm32-programming-manual",
+        "mcu-survey-stm32-application-note"
+      ]
     },
     {
       "id": "mcu-stm-pll",
@@ -888,7 +904,9 @@
         "STM32CubeH7",
         "STM32H743",
         "STM32H745",
-        "STM32H735"
+        "STM32H735",
+        "STM32H747",
+        "STM32H757"
       ],
       "description": "High-performance STM32 family; memory domains, DMA controllers and core configurations vary by device.",
       "related_ids": [
@@ -1061,6 +1079,889 @@
         "HSEM"
       ],
       "description": "Hardware synchronization peripheral on supported dual-core STM32 devices; shared-memory ordering and notification require an explicit protocol."
+    },
+    {
+      "id": "mcu-survey-stm32c0",
+      "label": "STM32C0",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32f0",
+      "label": "STM32F0",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32f1",
+      "label": "STM32F1",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32f2",
+      "label": "STM32F2",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32f3",
+      "label": "STM32F3",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32f4",
+      "label": "STM32F4",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32f7",
+      "label": "STM32F7",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32g0",
+      "label": "STM32G0",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32g4",
+      "label": "STM32G4",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-stm32-high-resolution-timer",
+        "mcu-survey-cordic-accelerator",
+        "mcu-survey-fmac",
+        "mcu-survey-stm32-motor-control-timer"
+      ]
+    },
+    {
+      "id": "mcu-survey-stm32h5",
+      "label": "STM32H5",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32l0",
+      "label": "STM32L0",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32l1",
+      "label": "STM32L1",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32l4",
+      "label": "STM32L4",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32l5",
+      "label": "STM32L5",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32u0",
+      "label": "STM32U0",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32u3",
+      "label": "STM32U3",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32u5",
+      "label": "STM32U5",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32wb",
+      "label": "STM32WB",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [
+        "STM32WB0",
+        "STM32WB5"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32wba",
+      "label": "STM32WBA",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [
+        "STM32WBA6"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32mp",
+      "label": "STM32MP",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [
+        "STM32MP1",
+        "STM32MP2"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32n6",
+      "label": "STM32N6",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-neural-art-accelerator",
+        "mcu-survey-x-cube-ai",
+        "mcu-survey-helium-vector-extensions"
+      ]
+    },
+    {
+      "id": "mcu-survey-stm32v8",
+      "label": "STM32V8",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32-discovery",
+      "label": "STM32 Discovery",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [
+        "Discovery kit",
+        "Discovery kits"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32-evaluation-board",
+      "label": "STM32 evaluation board",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-blue-pill",
+      "label": "Blue Pill",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [
+        "STM32F103C8T6"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-black-pill",
+      "label": "Black Pill",
+      "grade": 1,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-st-morpho-connector",
+      "label": "ST Morpho connector",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [
+        "ST Morpho"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32duino",
+      "label": "STM32duino",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-simplefoc",
+      "label": "SimpleFOC",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32-part-numbering",
+      "label": "STM32 part numbering",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [
+        "part numbering system"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32-reference-manual",
+      "label": "STM32 reference manual",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [
+        "RM0433"
+      ],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-stm32-datasheet",
+        "mcu-survey-stm32-programming-manual",
+        "mcu-survey-stm32-application-note",
+        "mcu-stm-errata"
+      ]
+    },
+    {
+      "id": "mcu-survey-stm32-programming-manual",
+      "label": "STM32 programming manual",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [
+        "PM0214"
+      ],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-stm32-reference-manual",
+        "mcu-survey-stm32-datasheet",
+        "mcu-survey-stm32-application-note",
+        "mcu-stm-errata"
+      ]
+    },
+    {
+      "id": "mcu-survey-stm32-application-note",
+      "label": "STM32 application note",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [
+        "AN4899"
+      ],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-stm32-reference-manual",
+        "mcu-survey-stm32-datasheet",
+        "mcu-survey-stm32-programming-manual",
+        "mcu-stm-errata"
+      ]
+    },
+    {
+      "id": "mcu-survey-stm32-datasheet",
+      "label": "STM32 datasheet",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-stm32-reference-manual",
+        "mcu-survey-stm32-programming-manual",
+        "mcu-survey-stm32-application-note",
+        "mcu-stm-errata"
+      ]
+    },
+    {
+      "id": "mcu-survey-stm32cube-expansion-pack",
+      "label": "STM32Cube expansion pack",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [
+        "X-CUBE"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-keil-mdk",
+      "label": "Keil MDK",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-iar-embedded-workbench",
+      "label": "IAR Embedded Workbench",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Product families and boards",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32-ahb-bus-matrix",
+      "label": "STM32 AHB bus matrix",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [
+        "multi-AHB bus matrix"
+      ],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-apb1-apb2",
+        "mcu-survey-ahb-bus",
+        "mcu-bus-arbitration"
+      ]
+    },
+    {
+      "id": "mcu-survey-ahb-bus",
+      "label": "AHB bus",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-stm32-ahb-bus-matrix",
+        "mcu-survey-apb1-apb2",
+        "mcu-bus-arbitration"
+      ]
+    },
+    {
+      "id": "mcu-survey-apb1-apb2",
+      "label": "APB1/APB2",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [
+        "APB1",
+        "APB2"
+      ],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-stm32-ahb-bus-matrix",
+        "mcu-survey-ahb-bus",
+        "mcu-bus-arbitration"
+      ]
+    },
+    {
+      "id": "mcu-survey-backup-sram",
+      "label": "backup SRAM",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-backup-domain",
+        "mcu-survey-vbat-domain",
+        "mcu-survey-sram-retention",
+        "mcu-survey-stm32-standby-mode"
+      ]
+    },
+    {
+      "id": "mcu-survey-backup-domain",
+      "label": "backup domain",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-backup-sram",
+        "mcu-survey-vbat-domain",
+        "mcu-survey-sram-retention",
+        "mcu-survey-stm32-standby-mode"
+      ]
+    },
+    {
+      "id": "mcu-survey-vbat-domain",
+      "label": "VBAT domain",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-backup-sram",
+        "mcu-survey-backup-domain",
+        "mcu-survey-sram-retention",
+        "mcu-survey-stm32-standby-mode"
+      ]
+    },
+    {
+      "id": "mcu-survey-dual-bank-flash",
+      "label": "dual-bank flash",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-flash-sector",
+      "label": "flash sector",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32-stop-mode",
+      "label": "STM32 Stop mode",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [
+        "Stop mode"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32-standby-mode",
+      "label": "STM32 Standby mode",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [
+        "Standby mode"
+      ],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-backup-sram",
+        "mcu-survey-backup-domain",
+        "mcu-survey-vbat-domain",
+        "mcu-survey-sram-retention"
+      ]
+    },
+    {
+      "id": "mcu-survey-stm32-shutdown-mode",
+      "label": "STM32 Shutdown mode",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [
+        "Shutdown mode"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-sram-retention",
+      "label": "SRAM retention",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-backup-sram",
+        "mcu-survey-backup-domain",
+        "mcu-survey-vbat-domain",
+        "mcu-survey-stm32-standby-mode"
+      ]
+    },
+    {
+      "id": "mcu-survey-flexpowercontrol",
+      "label": "FlexPowerControl",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-independent-watchdog",
+      "label": "Independent Watchdog",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [
+        "IWDG",
+        "HAL_IWDG_Init",
+        "LL_IWDG_SetReloadCounter"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32-usart",
+      "label": "STM32 USART",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [
+        "USART"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32-usb-dfu-bootloader",
+      "label": "STM32 USB DFU bootloader",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32-system-memory-bootloader",
+      "label": "STM32 system memory bootloader",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [
+        "system memory bootloader mode"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32-high-resolution-timer",
+      "label": "STM32 high-resolution timer",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [
+        "HRTIM"
+      ],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-stm32g4",
+        "mcu-survey-cordic-accelerator",
+        "mcu-survey-fmac",
+        "mcu-survey-stm32-motor-control-timer"
+      ]
+    },
+    {
+      "id": "mcu-survey-stm32-hardware-crypto-accelerator",
+      "label": "STM32 hardware crypto accelerator",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-hardware-random-number-generator",
+      "label": "hardware random number generator",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [
+        "true random number generation"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-securable-memory-area",
+      "label": "securable memory area",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-ecc-flash",
+      "label": "ECC flash",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32-hal-state-machine",
+      "label": "STM32 HAL state machine",
+      "grade": 2,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32-motor-control-timer",
+      "label": "STM32 motor control timer",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-stm32g4",
+        "mcu-survey-stm32-high-resolution-timer",
+        "mcu-survey-cordic-accelerator",
+        "mcu-survey-fmac"
+      ]
+    },
+    {
+      "id": "mcu-survey-dead-time-insertion",
+      "label": "dead-time insertion",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [
+        "dead time"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32-analog-comparator",
+      "label": "STM32 analog comparator",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-stm32-capacitive-touch-sensing",
+      "label": "STM32 capacitive touch sensing",
+      "grade": 3,
+      "scope": "STM32",
+      "category": "Memory, power and interfaces",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-cordic-accelerator",
+      "label": "CORDIC accelerator",
+      "grade": 3,
+      "scope": "STM32.G4",
+      "category": "Accelerators",
+      "aliases": [
+        "CORDIC"
+      ],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-stm32g4",
+        "mcu-survey-stm32-high-resolution-timer",
+        "mcu-survey-fmac",
+        "mcu-survey-stm32-motor-control-timer"
+      ]
+    },
+    {
+      "id": "mcu-survey-fmac",
+      "label": "FMAC",
+      "grade": 4,
+      "scope": "STM32.G4",
+      "category": "Accelerators",
+      "aliases": [
+        "filter math accelerator"
+      ],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-stm32g4",
+        "mcu-survey-stm32-high-resolution-timer",
+        "mcu-survey-cordic-accelerator",
+        "mcu-survey-stm32-motor-control-timer"
+      ]
+    },
+    {
+      "id": "mcu-survey-chrom-art-accelerator",
+      "label": "Chrom-ART Accelerator",
+      "grade": 3,
+      "scope": "STM32.Graphics",
+      "category": "Display and graphics",
+      "aliases": [
+        "DMA2D",
+        "Chrom-ART"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-art-accelerator",
+      "label": "ART Accelerator",
+      "grade": 3,
+      "scope": "STM32.Graphics",
+      "category": "Display and graphics",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-neochrom-gpu",
+      "label": "NeoChrom GPU",
+      "grade": 3,
+      "scope": "STM32.Graphics",
+      "category": "Display and graphics",
+      "aliases": [
+        "Neochrom"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-touchgfx",
+      "label": "TouchGFX",
+      "grade": 3,
+      "scope": "STM32.Graphics",
+      "category": "Display and graphics",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-mipi-dsi",
+      "label": "MIPI-DSI",
+      "grade": 3,
+      "scope": "STM32.Graphics",
+      "category": "Display and graphics",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-lcd-tft-controller",
+      "label": "LCD-TFT controller",
+      "grade": 3,
+      "scope": "STM32.Graphics",
+      "category": "Display and graphics",
+      "aliases": [
+        "LTDC"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-neural-art-accelerator",
+      "label": "Neural-ART Accelerator",
+      "grade": 3,
+      "scope": "STM32.N6",
+      "category": "Edge AI",
+      "aliases": [
+        "ST Neural-ART Accelerator"
+      ],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-stm32n6",
+        "mcu-survey-x-cube-ai",
+        "mcu-survey-helium-vector-extensions"
+      ]
+    },
+    {
+      "id": "mcu-survey-x-cube-ai",
+      "label": "X-CUBE-AI",
+      "grade": 3,
+      "scope": "STM32.N6",
+      "category": "Edge AI",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32",
+      "related_ids": [
+        "mcu-survey-stm32n6",
+        "mcu-survey-neural-art-accelerator",
+        "mcu-survey-helium-vector-extensions"
+      ]
+    },
+    {
+      "id": "mcu-survey-stm32-npu",
+      "label": "STM32 NPU",
+      "grade": 3,
+      "scope": "STM32.N6",
+      "category": "Edge AI",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-dedicated-network-core",
+      "label": "dedicated network core",
+      "grade": 3,
+      "scope": "STM32.WB",
+      "category": "Wireless",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-periodic-advertising-with-responses",
+      "label": "periodic advertising with responses",
+      "grade": 4,
+      "scope": "STM32.WB",
+      "category": "Wireless",
+      "aliases": [
+        "PAwR"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
+    },
+    {
+      "id": "mcu-survey-multiprotocol-radio-stack",
+      "label": "multiprotocol radio stack",
+      "grade": 3,
+      "scope": "STM32.WB",
+      "category": "Wireless",
+      "aliases": [
+        "multiprotocol operation"
+      ],
+      "source": "https://grokipedia.com/page/STM32"
     }
   ]
 }
