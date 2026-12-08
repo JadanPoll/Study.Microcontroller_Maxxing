@@ -7,7 +7,14 @@
       "label": "Arduino",
       "grade": 1,
       "category": "Recognition",
-      "aliases": []
+      "aliases": [],
+      "related_ids": [
+        "mcu-arduino-core",
+        "mcu-board-def",
+        "mcu-sketch-build",
+        "mcu-isp",
+        "mcu-variant-pins"
+      ]
     },
     {
       "id": "mcu-stm32",
