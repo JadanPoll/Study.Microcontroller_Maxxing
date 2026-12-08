@@ -23,7 +23,16 @@
       "grade": 1,
       "category": "Recognition",
       "aliases": [],
-      "scope": "AVR"
+      "scope": "AVR",
+      "related_ids": [
+        "mcu-avr-harvard",
+        "mcu-avr-regfile",
+        "mcu-avr-sreg",
+        "mcu-avr-xyz",
+        "mcu-avr-lpm",
+        "mcu-avr-spm",
+        "mcu-progmem"
+      ]
     },
     {
       "id": "mcu-atmega",
@@ -42,7 +51,14 @@
         "fuse bytes"
       ],
       "description": "Nonvolatile configuration controls features such as clock selection, boot behavior and reset options; inspect the exact device documentation before programming.",
-      "scope": "AVR"
+      "scope": "AVR",
+      "related_ids": [
+        "mcu-arduino-uploadrecipe",
+        "mcu-arduino-bootburn",
+        "mcu-arduino-programmer",
+        "mcu-isp",
+        "mcu-avr-boot-section"
+      ]
     },
     {
       "id": "mcu-updi",
@@ -64,7 +80,16 @@
         "Harvard architecture"
       ],
       "description": "Separate program and data address spaces affect instruction fetches and access to flash-resident constants.",
-      "scope": "AVR"
+      "scope": "AVR",
+      "related_ids": [
+        "mcu-avr",
+        "mcu-avr-regfile",
+        "mcu-avr-sreg",
+        "mcu-avr-xyz",
+        "mcu-avr-lpm",
+        "mcu-avr-spm",
+        "mcu-progmem"
+      ]
     },
     {
       "id": "mcu-progmem",
@@ -75,7 +100,16 @@
         "pgm_read_byte"
       ],
       "description": "AVR-specific flash placement/access facilities useful for conserving SRAM.",
-      "scope": "AVR"
+      "scope": "AVR",
+      "related_ids": [
+        "mcu-avr",
+        "mcu-avr-harvard",
+        "mcu-avr-regfile",
+        "mcu-avr-sreg",
+        "mcu-avr-xyz",
+        "mcu-avr-lpm",
+        "mcu-avr-spm"
+      ]
     },
     {
       "id": "mcu-arduino-core",
@@ -91,7 +125,11 @@
         "mcu-board-def",
         "mcu-sketch-build",
         "mcu-variant-pins",
-        "mcu-isp"
+        "mcu-isp",
+        "mcu-arduino-fqbn",
+        "mcu-arduino-recipe",
+        "mcu-arduino-sketchpreprocess",
+        "mcu-arduino-libraryresolution"
       ],
       "notes": "**Start here:** inspect [ArduinoCore-avr](https://github.com/arduino/ArduinoCore-avr), especially `cores/arduino`, `variants`, `boards.txt` and `platform.txt`.",
       "scope": "Arduino"
@@ -110,7 +148,14 @@
         "mcu-arduino-core",
         "mcu-sketch-build",
         "mcu-variant-pins",
-        "mcu-isp"
+        "mcu-isp",
+        "mcu-arduino-fqbn",
+        "mcu-arduino-recipe",
+        "mcu-arduino-sketchpreprocess",
+        "mcu-arduino-libraryresolution",
+        "mcu-arduino-packageindex",
+        "mcu-arduino-buildprofile",
+        "mcu-arduino-pluggablediscovery"
       ],
       "scope": "Arduino"
     },
@@ -127,7 +172,11 @@
         "mcu-arduino-core",
         "mcu-board-def",
         "mcu-variant-pins",
-        "mcu-isp"
+        "mcu-isp",
+        "mcu-arduino-fqbn",
+        "mcu-arduino-recipe",
+        "mcu-arduino-sketchpreprocess",
+        "mcu-arduino-libraryresolution"
       ],
       "scope": "Arduino"
     },
@@ -147,6 +196,847 @@
         "mcu-isp"
       ],
       "scope": "Arduino"
+    },
+    {
+      "id": "mcu-avr-atmel",
+      "label": "Atmel",
+      "grade": 0,
+      "scope": "AVR",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "mcu-avr-microchip",
+      "label": "Microchip Technology",
+      "grade": 0,
+      "scope": "AVR",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "mcu-avr-attiny",
+      "label": "ATtiny",
+      "grade": 1,
+      "scope": "AVR",
+      "category": "Recognition",
+      "aliases": [
+        "tinyAVR"
+      ]
+    },
+    {
+      "id": "mcu-avr-xmega",
+      "label": "XMEGA",
+      "grade": 1,
+      "scope": "AVR",
+      "category": "Recognition",
+      "aliases": [
+        "AVR XMEGA"
+      ]
+    },
+    {
+      "id": "mcu-avr-atmega328p",
+      "label": "ATmega328P",
+      "grade": 1,
+      "scope": "AVR",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "mcu-avr-atmega32u4",
+      "label": "ATmega32U4",
+      "grade": 1,
+      "scope": "AVR",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "mcu-avr-avrlibc",
+      "label": "avr-libc",
+      "grade": 2,
+      "scope": "AVR",
+      "category": "Recognition",
+      "aliases": [
+        "AVR LibC"
+      ]
+    },
+    {
+      "id": "mcu-avr-regfile",
+      "label": "AVR register file",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "CPU and memory",
+      "aliases": [
+        "32 general-purpose registers",
+        "R0-R31"
+      ],
+      "description": "Register operands can be used directly by the ALU; the register file also participates in the data address space on classic AVR.",
+      "related_ids": [
+        "mcu-avr",
+        "mcu-avr-harvard",
+        "mcu-avr-sreg",
+        "mcu-avr-xyz",
+        "mcu-avr-lpm",
+        "mcu-avr-spm",
+        "mcu-progmem"
+      ]
+    },
+    {
+      "id": "mcu-avr-sreg",
+      "label": "SREG",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "CPU and memory",
+      "aliases": [
+        "AVR status register"
+      ],
+      "description": "Holds arithmetic status flags and the global interrupt enable bit.",
+      "related_ids": [
+        "mcu-avr",
+        "mcu-avr-harvard",
+        "mcu-avr-regfile",
+        "mcu-avr-xyz",
+        "mcu-avr-lpm",
+        "mcu-avr-spm",
+        "mcu-progmem",
+        "mcu-avr-sei-cli",
+        "mcu-avr-reti",
+        "mcu-avr-pcint",
+        "mcu-irq-nest"
+      ]
+    },
+    {
+      "id": "mcu-avr-xyz",
+      "label": "X/Y/Z pointer registers",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "CPU and memory",
+      "aliases": [
+        "X-, Y-, and Z-registers",
+        "X register",
+        "Y register",
+        "Z register"
+      ],
+      "description": "Register pairs provide indirect data addressing; Z also supports program-memory addressing instructions.",
+      "related_ids": [
+        "mcu-avr",
+        "mcu-avr-harvard",
+        "mcu-avr-regfile",
+        "mcu-avr-sreg",
+        "mcu-avr-lpm",
+        "mcu-avr-spm",
+        "mcu-progmem"
+      ]
+    },
+    {
+      "id": "mcu-avr-lpm",
+      "label": "LPM",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "CPU and memory",
+      "aliases": [
+        "load program memory"
+      ],
+      "description": "Loads data from program flash into a register rather than from the ordinary data address space.",
+      "related_ids": [
+        "mcu-avr",
+        "mcu-avr-harvard",
+        "mcu-avr-regfile",
+        "mcu-avr-sreg",
+        "mcu-avr-xyz",
+        "mcu-avr-spm",
+        "mcu-progmem"
+      ],
+      "notes": "**Probe:** compare disassembly of a normal SRAM array access and a PROGMEM access on a classic AVR target."
+    },
+    {
+      "id": "mcu-avr-spm",
+      "label": "SPM",
+      "grade": 4,
+      "scope": "AVR",
+      "category": "CPU and memory",
+      "aliases": [
+        "store program memory",
+        "self-programming"
+      ],
+      "description": "Program-memory write mechanism on supported AVR cores; boot section and protection rules depend on the part.",
+      "related_ids": [
+        "mcu-avr",
+        "mcu-avr-harvard",
+        "mcu-avr-regfile",
+        "mcu-avr-sreg",
+        "mcu-avr-xyz",
+        "mcu-avr-lpm",
+        "mcu-progmem"
+      ]
+    },
+    {
+      "id": "mcu-avr-io-space",
+      "label": "AVR I/O address space",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "CPU and memory",
+      "aliases": [
+        "I/O memory",
+        "I/O space",
+        "extended I/O memory"
+      ],
+      "description": "Peripheral registers occupy addressable regions; instruction choice depends on the location and the core.",
+      "related_ids": [
+        "mcu-avr-inout",
+        "mcu-avr-sbicbi",
+        "mcu-avr-sbissbic",
+        "mcu-rmw"
+      ]
+    },
+    {
+      "id": "mcu-avr-inout",
+      "label": "IN/OUT instructions",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "CPU and memory",
+      "aliases": [
+        "I/O-specific commands",
+        "IN and OUT"
+      ],
+      "description": "Dedicated instructions access a limited I/O address space rather than the entire data address space.",
+      "related_ids": [
+        "mcu-avr-io-space",
+        "mcu-avr-sbicbi",
+        "mcu-avr-sbissbic",
+        "mcu-rmw"
+      ]
+    },
+    {
+      "id": "mcu-avr-sbicbi",
+      "label": "SBI/CBI instructions",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "CPU and memory",
+      "aliases": [
+        "SBI",
+        "CBI",
+        "set bit in I/O register",
+        "clear bit in I/O register"
+      ],
+      "description": "Set or clear one bit of a supported low I/O address; not every peripheral register is accessible with these instructions.",
+      "related_ids": [
+        "mcu-avr-io-space",
+        "mcu-avr-inout",
+        "mcu-avr-sbissbic",
+        "mcu-rmw"
+      ]
+    },
+    {
+      "id": "mcu-avr-sbissbic",
+      "label": "SBIS/SBIC instructions",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "CPU and memory",
+      "aliases": [
+        "SBIS",
+        "SBIC"
+      ],
+      "description": "Skip the next instruction based on a selected bit in supported I/O registers.",
+      "related_ids": [
+        "mcu-avr-io-space",
+        "mcu-avr-inout",
+        "mcu-avr-sbicbi",
+        "mcu-rmw"
+      ]
+    },
+    {
+      "id": "mcu-avr-postinc",
+      "label": "indirect addressing with post-increment",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "CPU and memory",
+      "aliases": [
+        "indirect with post-increment",
+        "post-increment addressing"
+      ],
+      "description": "Updates the pointer automatically after an indirect memory access, useful when traversing buffers."
+    },
+    {
+      "id": "mcu-avr-displacement",
+      "label": "indirect addressing with displacement",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "CPU and memory",
+      "aliases": [
+        "indirect with displacement",
+        "LDD",
+        "STD"
+      ],
+      "description": "Accesses data at a small offset from a supported pointer register."
+    },
+    {
+      "id": "mcu-avr-tempreg",
+      "label": "AVR 16-bit register access",
+      "grade": 4,
+      "scope": "AVR",
+      "category": "CPU and memory",
+      "aliases": [
+        "temporary register",
+        "16-bit register access"
+      ],
+      "description": "On applicable timer peripherals, paired byte accesses use a temporary latch; access ordering and interrupt interference matter.",
+      "related_ids": [
+        "mcu-avr-tccr",
+        "mcu-avr-tcnt",
+        "mcu-avr-ocr",
+        "mcu-avr-ctc",
+        "mcu-avr-fastpwm",
+        "mcu-avr-phasepwm",
+        "mcu-psc",
+        "mcu-output-compare"
+      ],
+      "notes": "**Probe:** inspect the exact timer's register-access rules; compare compiler output for 16-bit accesses and consider an interrupt touching the same temporary latch."
+    },
+    {
+      "id": "mcu-avr-boot-section",
+      "label": "AVR boot loader section",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "CPU and memory",
+      "aliases": [
+        "bootloader section",
+        "boot loader section"
+      ],
+      "description": "A designated region on supported classic AVR devices for boot code, with device-specific size and write-protection settings.",
+      "related_ids": [
+        "mcu-arduino-uploadrecipe",
+        "mcu-arduino-bootburn",
+        "mcu-arduino-programmer",
+        "mcu-isp",
+        "mcu-avr-fuses"
+      ]
+    },
+    {
+      "id": "mcu-avr-eeprom",
+      "label": "AVR EEPROM access",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "CPU and memory",
+      "aliases": [
+        "EEPROM address register",
+        "EEAR",
+        "EEDR",
+        "EECR"
+      ],
+      "description": "Device-specific registers on classic AVR select EEPROM address, data and write control; verify timing and endurance."
+    },
+    {
+      "id": "mcu-avr-spl",
+      "label": "AVR stack pointer register",
+      "grade": 2,
+      "scope": "AVR",
+      "category": "CPU and memory",
+      "aliases": [
+        "SPL",
+        "SPH"
+      ],
+      "description": "Points into SRAM for saved return addresses and stack data; implementation width depends on the device."
+    },
+    {
+      "id": "mcu-avr-sei-cli",
+      "label": "SEI/CLI instructions",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "Interrupts and timers",
+      "aliases": [
+        "SEI",
+        "clear global interrupt flag",
+        "set global interrupt flag"
+      ],
+      "description": "Enable or disable global interrupts. The CLI instruction name is ambiguous outside AVR, so do not use bare CLI as an alias.",
+      "related_ids": [
+        "mcu-avr-sreg",
+        "mcu-avr-reti",
+        "mcu-avr-pcint",
+        "mcu-irq-nest"
+      ]
+    },
+    {
+      "id": "mcu-avr-reti",
+      "label": "RETI",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "Interrupts and timers",
+      "aliases": [
+        "return from interrupt"
+      ],
+      "description": "Returns from an interrupt handler, with architectural interrupt-state behavior defined by the AVR core.",
+      "related_ids": [
+        "mcu-avr-sreg",
+        "mcu-avr-sei-cli",
+        "mcu-avr-pcint",
+        "mcu-irq-nest"
+      ]
+    },
+    {
+      "id": "mcu-avr-pcint",
+      "label": "pin change interrupt",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "Interrupts and timers",
+      "aliases": [
+        "PCINT",
+        "PCMSK",
+        "PCICR"
+      ],
+      "description": "Detects configured pin transitions on supported AVR ports; several pins can share a vector.",
+      "related_ids": [
+        "mcu-avr-sreg",
+        "mcu-avr-sei-cli",
+        "mcu-avr-reti",
+        "mcu-irq-nest"
+      ]
+    },
+    {
+      "id": "mcu-avr-tccr",
+      "label": "TCCR",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "Interrupts and timers",
+      "aliases": [
+        "TCCRnA",
+        "TCCRnB",
+        "timer counter control register"
+      ],
+      "description": "Configures timer operating mode, clock selection and related control on classic AVR.",
+      "related_ids": [
+        "mcu-avr-tcnt",
+        "mcu-avr-ocr",
+        "mcu-avr-ctc",
+        "mcu-avr-fastpwm",
+        "mcu-avr-phasepwm",
+        "mcu-avr-tempreg",
+        "mcu-psc",
+        "mcu-output-compare"
+      ]
+    },
+    {
+      "id": "mcu-avr-tcnt",
+      "label": "TCNT",
+      "grade": 2,
+      "scope": "AVR",
+      "category": "Interrupts and timers",
+      "aliases": [
+        "timer counter register",
+        "TCNT0",
+        "TCNT1"
+      ],
+      "description": "Stores the current timer count on classic AVR devices.",
+      "related_ids": [
+        "mcu-avr-tccr",
+        "mcu-avr-ocr",
+        "mcu-avr-ctc",
+        "mcu-avr-fastpwm",
+        "mcu-avr-phasepwm",
+        "mcu-avr-tempreg",
+        "mcu-psc",
+        "mcu-output-compare"
+      ]
+    },
+    {
+      "id": "mcu-avr-ocr",
+      "label": "OCR",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "Interrupts and timers",
+      "aliases": [
+        "output compare register",
+        "OCR0A",
+        "OCR1A"
+      ],
+      "description": "Sets a timer compare value used for events or waveform generation.",
+      "related_ids": [
+        "mcu-avr-tccr",
+        "mcu-avr-tcnt",
+        "mcu-avr-ctc",
+        "mcu-avr-fastpwm",
+        "mcu-avr-phasepwm",
+        "mcu-avr-tempreg",
+        "mcu-psc",
+        "mcu-output-compare"
+      ]
+    },
+    {
+      "id": "mcu-avr-ctc",
+      "label": "CTC mode",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "Interrupts and timers",
+      "aliases": [
+        "clear timer on compare match",
+        "clear timer on compare"
+      ],
+      "description": "Resets a timer at a selected compare match on supported timers, useful for periodic events.",
+      "related_ids": [
+        "mcu-avr-tccr",
+        "mcu-avr-tcnt",
+        "mcu-avr-ocr",
+        "mcu-avr-fastpwm",
+        "mcu-avr-phasepwm",
+        "mcu-avr-tempreg",
+        "mcu-psc",
+        "mcu-output-compare"
+      ]
+    },
+    {
+      "id": "mcu-avr-fastpwm",
+      "label": "AVR fast PWM",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "Interrupts and timers",
+      "aliases": [
+        "fast PWM"
+      ],
+      "description": "Single-slope timer waveform mode on supported classic AVR timers.",
+      "related_ids": [
+        "mcu-avr-tccr",
+        "mcu-avr-tcnt",
+        "mcu-avr-ocr",
+        "mcu-avr-ctc",
+        "mcu-avr-phasepwm",
+        "mcu-avr-tempreg",
+        "mcu-psc",
+        "mcu-output-compare"
+      ]
+    },
+    {
+      "id": "mcu-avr-phasepwm",
+      "label": "phase correct PWM",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "Interrupts and timers",
+      "aliases": [
+        "phase-correct PWM"
+      ],
+      "description": "Uses an up/down counting waveform mode on supported timers.",
+      "related_ids": [
+        "mcu-avr-tccr",
+        "mcu-avr-tcnt",
+        "mcu-avr-ocr",
+        "mcu-avr-ctc",
+        "mcu-avr-fastpwm",
+        "mcu-avr-tempreg",
+        "mcu-psc",
+        "mcu-output-compare"
+      ]
+    },
+    {
+      "id": "mcu-avr-mcusr",
+      "label": "MCUSR",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "Interrupts and timers",
+      "aliases": [
+        "MCU status register"
+      ],
+      "description": "Captures reset-source flags on applicable classic AVR parts."
+    },
+    {
+      "id": "mcu-avr-sleep",
+      "label": "AVR sleep modes",
+      "grade": 2,
+      "scope": "AVR",
+      "category": "Interrupts and timers",
+      "aliases": [
+        "power-down mode",
+        "idle mode",
+        "power-save mode"
+      ],
+      "description": "Clock and peripheral availability vary by low-power mode; the wake source must remain usable."
+    },
+    {
+      "id": "mcu-arduino-uno",
+      "label": "Arduino Uno",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Recognition and platform",
+      "aliases": [
+        "Uno R3"
+      ]
+    },
+    {
+      "id": "mcu-arduino-nano",
+      "label": "Arduino Nano",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Recognition and platform",
+      "aliases": []
+    },
+    {
+      "id": "mcu-arduino-mega",
+      "label": "Arduino Mega",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Recognition and platform",
+      "aliases": [
+        "Mega 2560"
+      ]
+    },
+    {
+      "id": "mcu-arduino-leonardo",
+      "label": "Arduino Leonardo",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Recognition and platform",
+      "aliases": []
+    },
+    {
+      "id": "mcu-arduino-shield",
+      "label": "Arduino shield",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Recognition and platform",
+      "aliases": [
+        "shields"
+      ]
+    },
+    {
+      "id": "mcu-arduino-ide",
+      "label": "Arduino IDE",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Recognition and platform",
+      "aliases": []
+    },
+    {
+      "id": "mcu-arduino-sketch",
+      "label": "sketch",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Recognition and platform",
+      "aliases": [
+        ".ino"
+      ]
+    },
+    {
+      "id": "mcu-arduino-serialmonitor",
+      "label": "Serial Monitor",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Recognition and platform",
+      "aliases": []
+    },
+    {
+      "id": "mcu-arduino-boardsmanager",
+      "label": "Boards Manager",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Recognition and platform",
+      "aliases": []
+    },
+    {
+      "id": "mcu-arduino-librarymanager",
+      "label": "Library Manager",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Recognition and platform",
+      "aliases": []
+    },
+    {
+      "id": "mcu-arduino-fqbn",
+      "label": "fully qualified board name",
+      "grade": 3,
+      "scope": "Arduino",
+      "category": "Build and deployment",
+      "aliases": [
+        "FQBN"
+      ],
+      "description": "Selects the board platform, board identifier and optional board settings for a build.",
+      "related_ids": [
+        "mcu-arduino-core",
+        "mcu-board-def",
+        "mcu-sketch-build",
+        "mcu-arduino-recipe",
+        "mcu-arduino-sketchpreprocess",
+        "mcu-arduino-libraryresolution",
+        "mcu-arduino-packageindex",
+        "mcu-arduino-buildprofile",
+        "mcu-arduino-pluggablediscovery"
+      ]
+    },
+    {
+      "id": "mcu-arduino-recipe",
+      "label": "Arduino build recipe",
+      "grade": 3,
+      "scope": "Arduino",
+      "category": "Build and deployment",
+      "aliases": [
+        "recipe.c.o.pattern",
+        "recipe.cpp.o.pattern",
+        "recipe.c.combine.pattern",
+        "platform.txt recipes"
+      ],
+      "description": "Property-expanded command template invokes the selected compiler, linker or post-processing tool.",
+      "related_ids": [
+        "mcu-arduino-core",
+        "mcu-board-def",
+        "mcu-sketch-build",
+        "mcu-arduino-fqbn",
+        "mcu-arduino-sketchpreprocess",
+        "mcu-arduino-libraryresolution"
+      ],
+      "notes": "**Probe:** compile an Uno sketch with verbose output; trace its FQBN through boards.txt, platform.txt, compiler commands, linker and upload recipe. Change one board setting and identify which properties and commands change."
+    },
+    {
+      "id": "mcu-arduino-uploadrecipe",
+      "label": "Arduino upload recipe",
+      "grade": 3,
+      "scope": "Arduino",
+      "category": "Build and deployment",
+      "aliases": [
+        "upload.pattern",
+        "tools.avrdude.upload.pattern"
+      ],
+      "description": "Defines how the selected upload tool receives the compiled firmware and board-specific parameters.",
+      "related_ids": [
+        "mcu-arduino-bootburn",
+        "mcu-arduino-programmer",
+        "mcu-isp",
+        "mcu-avr-fuses",
+        "mcu-avr-boot-section"
+      ]
+    },
+    {
+      "id": "mcu-arduino-packageindex",
+      "label": "Arduino package index",
+      "grade": 3,
+      "scope": "Arduino",
+      "category": "Build and deployment",
+      "aliases": [
+        "package_index.json",
+        "package index JSON"
+      ],
+      "description": "Describes installable platforms and tool versions consumed by Boards Manager and the CLI.",
+      "related_ids": [
+        "mcu-board-def",
+        "mcu-arduino-buildprofile",
+        "mcu-arduino-fqbn",
+        "mcu-arduino-pluggablediscovery"
+      ]
+    },
+    {
+      "id": "mcu-arduino-sketchpreprocess",
+      "label": "Arduino sketch preprocessing",
+      "grade": 3,
+      "scope": "Arduino",
+      "category": "Build and deployment",
+      "aliases": [
+        "automatic prototype generation"
+      ],
+      "description": "Combines sketch sources and adds generated C++ scaffolding where needed before compilation.",
+      "related_ids": [
+        "mcu-arduino-core",
+        "mcu-board-def",
+        "mcu-sketch-build",
+        "mcu-arduino-fqbn",
+        "mcu-arduino-recipe",
+        "mcu-arduino-libraryresolution"
+      ]
+    },
+    {
+      "id": "mcu-arduino-libraryresolution",
+      "label": "Arduino library resolution",
+      "grade": 3,
+      "scope": "Arduino",
+      "category": "Build and deployment",
+      "aliases": [
+        "library dependency resolution"
+      ],
+      "description": "Selects libraries based on include references, installed candidates and platform compatibility.",
+      "related_ids": [
+        "mcu-arduino-core",
+        "mcu-board-def",
+        "mcu-sketch-build",
+        "mcu-arduino-fqbn",
+        "mcu-arduino-recipe",
+        "mcu-arduino-sketchpreprocess"
+      ]
+    },
+    {
+      "id": "mcu-arduino-buildprofile",
+      "label": "Arduino build profile",
+      "grade": 3,
+      "scope": "Arduino",
+      "category": "Build and deployment",
+      "aliases": [
+        "sketch.yaml"
+      ],
+      "description": "Records board, platform and library requirements to support reproducible CLI builds.",
+      "related_ids": [
+        "mcu-board-def",
+        "mcu-arduino-packageindex",
+        "mcu-arduino-fqbn",
+        "mcu-arduino-pluggablediscovery"
+      ]
+    },
+    {
+      "id": "mcu-arduino-programmer",
+      "label": "Arduino programmer definition",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Build and deployment",
+      "aliases": [
+        "programmers.txt"
+      ],
+      "description": "Describes available external programming tools and their properties.",
+      "related_ids": [
+        "mcu-arduino-uploadrecipe",
+        "mcu-arduino-bootburn",
+        "mcu-isp",
+        "mcu-avr-fuses",
+        "mcu-avr-boot-section"
+      ]
+    },
+    {
+      "id": "mcu-arduino-pluggablediscovery",
+      "label": "pluggable discovery",
+      "grade": 3,
+      "scope": "Arduino",
+      "category": "Build and deployment",
+      "aliases": [
+        "discovery tool"
+      ],
+      "description": "An Arduino platform interface for discovering attached or network-accessible boards.",
+      "related_ids": [
+        "mcu-board-def",
+        "mcu-arduino-packageindex",
+        "mcu-arduino-buildprofile",
+        "mcu-arduino-fqbn"
+      ]
+    },
+    {
+      "id": "mcu-arduino-bootburn",
+      "label": "Burn Bootloader",
+      "grade": 3,
+      "scope": "Arduino",
+      "category": "Build and deployment",
+      "aliases": [
+        "arduino-cli burn-bootloader"
+      ],
+      "description": "Uses the configured programmer and recipes to provision boot firmware and, where specified, device configuration.",
+      "related_ids": [
+        "mcu-arduino-uploadrecipe",
+        "mcu-arduino-programmer",
+        "mcu-isp",
+        "mcu-avr-fuses",
+        "mcu-avr-boot-section"
+      ]
     }
+  ],
+  "sources": [
+    "https://developerhelp.microchip.com/xwiki/bin/view/products/mcu-mpu/8-bit-avr/structure/core/",
+    "https://developerhelp.microchip.com/xwiki/bin/view/products/mcu-mpu/8-bit-avr/structure/memory/",
+    "https://developerhelp.microchip.com/xwiki/bin/view/products/mcu-mpu/8-bit-avr/structure/interrupts/",
+    "https://developerhelp.microchip.com/xwiki/bin/view/products/mcu-mpu/8-bit-avr/peripherals/timers-counters/8-bit-avr-avrtimerover/",
+    "https://docs.arduino.cc/arduino-cli/platform-specification/",
+    "https://docs.arduino.cc/arduino-cli/sketch-build-process",
+    "https://docs.arduino.cc/arduino-cli/package_index_json-specification/",
+    "https://docs.arduino.cc/arduino-cli/sketch-project-file/",
+    "https://docs.arduino.cc/learn/starting-guide/getting-started-arduino"
   ]
 }
