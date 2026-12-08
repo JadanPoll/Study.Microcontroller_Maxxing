@@ -1,0 +1,963 @@
+{
+  "schema": 1,
+  "domain": "Embedded.Microcontrollers",
+  "terms": [
+    {
+      "id": "mcu-arduino",
+      "label": "Arduino",
+      "grade": 1,
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "mcu-stm32",
+      "label": "STM32",
+      "grade": 1,
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "mcu-avr",
+      "label": "AVR",
+      "grade": 1,
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "mcu-atmega",
+      "label": "ATmega",
+      "grade": 1,
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "mcu-cortex-m",
+      "label": "Cortex-M",
+      "grade": 1,
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "mcu-rp2040",
+      "label": "RP2040",
+      "grade": 1,
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "mcu-rp2350",
+      "label": "RP2350",
+      "grade": 1,
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "mcu-esp32",
+      "label": "ESP32",
+      "grade": 1,
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "mcu-nrf52",
+      "label": "nRF52",
+      "grade": 1,
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "mcu-mcu",
+      "label": "microcontroller",
+      "grade": 0,
+      "category": "Recognition",
+      "aliases": [
+        "MCU",
+        "microcontrollers"
+      ]
+    },
+    {
+      "id": "mcu-firmware",
+      "label": "firmware",
+      "grade": 0,
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "mcu-baremetal",
+      "label": "bare metal",
+      "grade": 1,
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "mcu-reset-handler",
+      "label": "reset handler",
+      "grade": 2,
+      "category": "Startup and memory",
+      "aliases": [
+        "Reset_Handler"
+      ],
+      "description": "The entry point invoked after reset; establishes the execution environment before entering main.",
+      "related_ids": [
+        "mcu-initial-sp",
+        "mcu-vtor",
+        "mcu-bss-init",
+        "mcu-data-init"
+      ]
+    },
+    {
+      "id": "mcu-initial-sp",
+      "label": "initial stack pointer",
+      "grade": 2,
+      "category": "Startup and memory",
+      "aliases": [
+        "initial SP"
+      ],
+      "description": "On Cortex-M, the first vector-table word supplies the initial stack pointer.",
+      "related_ids": [
+        "mcu-reset-handler",
+        "mcu-vtor",
+        "mcu-bss-init",
+        "mcu-data-init"
+      ]
+    },
+    {
+      "id": "mcu-vtor",
+      "label": "VTOR",
+      "grade": 3,
+      "category": "Startup and memory",
+      "aliases": [
+        "vector table offset register"
+      ],
+      "description": "Relocates the exception vector table on Cortex-M implementations that provide the register.",
+      "related_ids": [
+        "mcu-reset-handler",
+        "mcu-initial-sp",
+        "mcu-bss-init",
+        "mcu-data-init"
+      ]
+    },
+    {
+      "id": "mcu-bss-init",
+      "label": "BSS initialization",
+      "grade": 3,
+      "category": "Startup and memory",
+      "aliases": [
+        "zero initialization"
+      ],
+      "description": "Startup clears the zero-initialized static storage region; a valid ELF alone does not guarantee this happens.",
+      "related_ids": [
+        "mcu-reset-handler",
+        "mcu-initial-sp",
+        "mcu-vtor",
+        "mcu-data-init"
+      ]
+    },
+    {
+      "id": "mcu-data-init",
+      "label": "data section initialization",
+      "grade": 3,
+      "category": "Startup and memory",
+      "aliases": [
+        "copy .data"
+      ],
+      "description": "Startup copies initialized writable data from its load address in flash to its runtime address in RAM.",
+      "related_ids": [
+        "mcu-reset-handler",
+        "mcu-initial-sp",
+        "mcu-vtor",
+        "mcu-bss-init"
+      ]
+    },
+    {
+      "id": "mcu-weak-handler",
+      "label": "weak interrupt handler",
+      "grade": 3,
+      "category": "Startup and memory",
+      "aliases": [
+        "weak symbol",
+        "Default_Handler"
+      ],
+      "description": "A default handler can be overridden at link time by a stronger definition; verify the linked symbol and vector slot."
+    },
+    {
+      "id": "mcu-linker-map",
+      "label": "linker map",
+      "grade": 2,
+      "category": "Startup and memory",
+      "aliases": [
+        "map file"
+      ],
+      "description": "Shows placement of sections and symbols; useful for checking flash/RAM budgets and startup assumptions."
+    },
+    {
+      "id": "mcu-flash-wait",
+      "label": "flash wait states",
+      "grade": 3,
+      "category": "Startup and memory",
+      "aliases": [
+        "flash latency"
+      ],
+      "description": "Flash access may require extra cycles at higher clock frequencies; configure wait states per device voltage and frequency limits."
+    },
+    {
+      "id": "mcu-rom-boot",
+      "label": "ROM bootloader",
+      "grade": 3,
+      "category": "Programming and debug",
+      "aliases": [
+        "system bootloader"
+      ],
+      "description": "Factory-provided boot code can accept firmware through supported interfaces without depending on application firmware."
+    },
+    {
+      "id": "mcu-flash-page",
+      "label": "flash page erase",
+      "grade": 2,
+      "category": "Programming and debug",
+      "aliases": [
+        "page erase"
+      ],
+      "description": "Flash erase granularity is typically larger than write granularity; preserve unrelated data when updating."
+    },
+    {
+      "id": "mcu-boot-pin",
+      "label": "boot pin",
+      "grade": 2,
+      "category": "Programming and debug",
+      "aliases": [
+        "BOOT0"
+      ],
+      "description": "Board or chip strap sampled during boot to select a supported boot path."
+    },
+    {
+      "id": "mcu-isp",
+      "label": "ISP programming",
+      "grade": 2,
+      "category": "Programming and debug",
+      "aliases": [
+        "in-system programming",
+        "ICSP"
+      ],
+      "description": "Programs a chip while it is installed on a board; AVR ISP is one common implementation.",
+      "related_ids": [
+        "mcu-arduino-core",
+        "mcu-board-def",
+        "mcu-sketch-build",
+        "mcu-variant-pins"
+      ]
+    },
+    {
+      "id": "mcu-avr-fuses",
+      "label": "AVR fuse bits",
+      "grade": 3,
+      "category": "Programming and debug",
+      "aliases": [
+        "fuse bytes"
+      ],
+      "description": "Nonvolatile configuration controls features such as clock selection, boot behavior and reset options; inspect the exact device documentation before programming."
+    },
+    {
+      "id": "mcu-updi",
+      "label": "UPDI",
+      "grade": 3,
+      "category": "Programming and debug",
+      "aliases": [
+        "unified program and debug interface"
+      ],
+      "description": "Single-wire programming/debug interface used by supported newer AVR devices."
+    },
+    {
+      "id": "mcu-dap",
+      "label": "debug access port",
+      "grade": 4,
+      "category": "Programming and debug",
+      "aliases": [
+        "DAP",
+        "CoreSight DAP"
+      ],
+      "description": "Debug infrastructure that exposes access ports for memory and peripheral access on supported Arm devices."
+    },
+    {
+      "id": "mcu-breakpoint",
+      "label": "hardware breakpoint",
+      "grade": 3,
+      "category": "Programming and debug",
+      "aliases": [
+        "FPB"
+      ],
+      "description": "Hardware address comparators halt execution without modifying the target instruction."
+    },
+    {
+      "id": "mcu-watchpoint",
+      "label": "watchpoint",
+      "grade": 3,
+      "category": "Programming and debug",
+      "aliases": [
+        "DWT"
+      ],
+      "description": "A debug comparator can trap selected data accesses; support varies by core."
+    },
+    {
+      "id": "mcu-rmw",
+      "label": "read-modify-write",
+      "grade": 3,
+      "category": "Registers and clocks",
+      "aliases": [
+        "RMW"
+      ],
+      "description": "A read followed by modification and write can lose concurrent changes or mishandle side-effecting registers.",
+      "related_ids": [
+        "mcu-w1c",
+        "mcu-bsrr"
+      ]
+    },
+    {
+      "id": "mcu-w1c",
+      "label": "write-one-to-clear",
+      "grade": 3,
+      "category": "Registers and clocks",
+      "aliases": [
+        "W1C"
+      ],
+      "description": "Writing a one clears selected status bits; a conventional read-modify-write can clear unrelated pending flags.",
+      "related_ids": [
+        "mcu-rmw",
+        "mcu-bsrr"
+      ],
+      "notes": "**Investigation:** compare a direct write of the selected mask against a read-modify-write on a documented status register. Observe whether another pending flag is unintentionally cleared. Use a recoverable test board."
+    },
+    {
+      "id": "mcu-bsrr",
+      "label": "STM32 BSRR",
+      "grade": 3,
+      "category": "Registers and clocks",
+      "aliases": [
+        "BSRR",
+        "GPIOx_BSRR"
+      ],
+      "description": "GPIO bit set/reset register allows selected output bits to change without reading the output register first.",
+      "related_ids": [
+        "mcu-rmw",
+        "mcu-w1c"
+      ]
+    },
+    {
+      "id": "mcu-reserved",
+      "label": "reserved bit",
+      "grade": 2,
+      "category": "Registers and clocks",
+      "aliases": [
+        "reserved bits"
+      ],
+      "description": "A register field with device-defined reserved behavior; follow prescribed reset and write masks."
+    },
+    {
+      "id": "mcu-bit-band",
+      "label": "bit banding",
+      "grade": 4,
+      "category": "Registers and clocks",
+      "aliases": [
+        "bit-band alias"
+      ],
+      "description": "Some Cortex-M systems expose an alias region for individual bit accesses; not a universal Cortex-M feature."
+    },
+    {
+      "id": "mcu-clock-gate",
+      "label": "peripheral clock gating",
+      "grade": 3,
+      "category": "Registers and clocks",
+      "aliases": [
+        "clock enable"
+      ],
+      "description": "A peripheral may be inaccessible or inactive until its clock domain is enabled."
+    },
+    {
+      "id": "mcu-rcc",
+      "label": "RCC",
+      "grade": 3,
+      "category": "Registers and clocks",
+      "aliases": [
+        "reset and clock control"
+      ],
+      "description": "STM32 clock/reset controller; exact registers differ by family."
+    },
+    {
+      "id": "mcu-pinmux",
+      "label": "pin multiplexing",
+      "grade": 3,
+      "category": "Registers and clocks",
+      "aliases": [
+        "pin mux",
+        "alternate function"
+      ],
+      "description": "Routes a physical pin to a selected peripheral signal rather than ordinary GPIO."
+    },
+    {
+      "id": "mcu-gpio-mode",
+      "label": "GPIO mode register",
+      "grade": 2,
+      "category": "Registers and clocks",
+      "aliases": [
+        "MODER"
+      ],
+      "description": "Selects input, output, alternate function or analog modes on supported STM32 families."
+    },
+    {
+      "id": "mcu-nvic",
+      "label": "NVIC",
+      "grade": 3,
+      "category": "Interrupt machinery",
+      "aliases": [
+        "nested vectored interrupt controller"
+      ],
+      "description": "Cortex-M interrupt controller providing enable, pending and priority state."
+    },
+    {
+      "id": "mcu-irq-priority",
+      "label": "interrupt priority",
+      "grade": 2,
+      "category": "Interrupt machinery",
+      "aliases": [
+        "IRQ priority"
+      ],
+      "description": "Controls arbitration and preemption among interrupts; numeric ordering is architecture-specific."
+    },
+    {
+      "id": "mcu-priority-group",
+      "label": "NVIC priority grouping",
+      "grade": 4,
+      "category": "Interrupt machinery",
+      "aliases": [
+        "PRIGROUP"
+      ],
+      "description": "Divides implemented priority bits into preemption priority and subpriority where supported."
+    },
+    {
+      "id": "mcu-tail-chain",
+      "label": "tail chaining",
+      "grade": 4,
+      "category": "Interrupt machinery",
+      "aliases": [],
+      "description": "Avoids a redundant unstack/restack sequence when servicing another pending exception."
+    },
+    {
+      "id": "mcu-basepri",
+      "label": "BASEPRI",
+      "grade": 4,
+      "category": "Interrupt machinery",
+      "aliases": [],
+      "description": "Priority threshold mask available on selected Cortex-M cores; does not mask every exception."
+    },
+    {
+      "id": "mcu-primask",
+      "label": "PRIMASK",
+      "grade": 3,
+      "category": "Interrupt machinery",
+      "aliases": [],
+      "description": "Masks configurable-priority exceptions on Cortex-M, not NMI or HardFault."
+    },
+    {
+      "id": "mcu-irq-nest",
+      "label": "interrupt nesting",
+      "grade": 3,
+      "category": "Interrupt machinery",
+      "aliases": [],
+      "description": "A sufficiently high-priority interrupt can preempt an active lower-priority handler."
+    },
+    {
+      "id": "mcu-isr-reentry",
+      "label": "ISR reentrancy",
+      "grade": 3,
+      "category": "Interrupt machinery",
+      "aliases": [],
+      "description": "Shared state and calls must be safe under possible concurrent or nested interrupt execution."
+    },
+    {
+      "id": "mcu-psc",
+      "label": "timer prescaler",
+      "grade": 2,
+      "category": "Timing and acquisition",
+      "aliases": [
+        "PSC"
+      ],
+      "description": "Divides a timer input clock to control counter frequency."
+    },
+    {
+      "id": "mcu-arr",
+      "label": "auto-reload register",
+      "grade": 2,
+      "category": "Timing and acquisition",
+      "aliases": [
+        "ARR"
+      ],
+      "description": "Defines a timer period or counter limit on applicable timers."
+    },
+    {
+      "id": "mcu-input-capture",
+      "label": "input capture",
+      "grade": 3,
+      "category": "Timing and acquisition",
+      "aliases": [],
+      "description": "Latches a timer count when an input edge occurs, enabling timestamp and pulse-width measurements."
+    },
+    {
+      "id": "mcu-output-compare",
+      "label": "output compare",
+      "grade": 3,
+      "category": "Timing and acquisition",
+      "aliases": [],
+      "description": "Triggers a hardware action when a counter reaches a compare value."
+    },
+    {
+      "id": "mcu-timer-trigger",
+      "label": "timer-triggered ADC",
+      "grade": 3,
+      "category": "Timing and acquisition",
+      "aliases": [
+        "ADC trigger",
+        "timer trigger",
+        "TRGO"
+      ],
+      "description": "Hardware timer events initiate conversions with less scheduling jitter than software polling.",
+      "related_ids": [
+        "mcu-dma-circular",
+        "mcu-double-buffer",
+        "mcu-adc-acquisition"
+      ],
+      "notes": "**Demonstration:** timer → ADC → DMA → consumer. Sweep sample rate and consumer delay; compare measured sample timing with a software-triggered baseline."
+    },
+    {
+      "id": "mcu-adc-acquisition",
+      "label": "ADC acquisition time",
+      "grade": 3,
+      "category": "Timing and acquisition",
+      "aliases": [
+        "sample time",
+        "ADC settling"
+      ],
+      "description": "The sample capacitor must settle within the accuracy budget; source impedance and sampling time matter.",
+      "related_ids": [
+        "mcu-timer-trigger",
+        "mcu-dma-circular",
+        "mcu-double-buffer"
+      ]
+    },
+    {
+      "id": "mcu-adc-overrun",
+      "label": "ADC overrun",
+      "grade": 3,
+      "category": "Timing and acquisition",
+      "aliases": [],
+      "description": "A new conversion can overwrite or lose a previous result before it is consumed, depending on device behavior."
+    },
+    {
+      "id": "mcu-dmamux",
+      "label": "DMAMUX",
+      "grade": 4,
+      "category": "Timing and acquisition",
+      "aliases": [
+        "DMA multiplexer"
+      ],
+      "description": "Routes peripheral DMA requests to DMA channels on supported devices."
+    },
+    {
+      "id": "mcu-dma-circular",
+      "label": "DMA circular mode",
+      "grade": 3,
+      "category": "Timing and acquisition",
+      "aliases": [
+        "circular DMA"
+      ],
+      "description": "Automatically repeats a transfer buffer; producer/consumer synchronization is still needed.",
+      "related_ids": [
+        "mcu-timer-trigger",
+        "mcu-double-buffer",
+        "mcu-adc-acquisition"
+      ]
+    },
+    {
+      "id": "mcu-double-buffer",
+      "label": "double buffering",
+      "grade": 3,
+      "category": "Timing and acquisition",
+      "aliases": [
+        "ping-pong buffer"
+      ],
+      "description": "Alternates buffers so acquisition and processing can proceed concurrently.",
+      "related_ids": [
+        "mcu-timer-trigger",
+        "mcu-dma-circular",
+        "mcu-adc-acquisition"
+      ]
+    },
+    {
+      "id": "mcu-half-transfer",
+      "label": "half-transfer interrupt",
+      "grade": 3,
+      "category": "Timing and acquisition",
+      "aliases": [
+        "DMA half transfer"
+      ],
+      "description": "Signals completion of part of a buffer so the consumer can begin processing."
+    },
+    {
+      "id": "mcu-bus-arbitration",
+      "label": "bus arbitration",
+      "grade": 4,
+      "category": "Timing and acquisition",
+      "aliases": [
+        "bus matrix"
+      ],
+      "description": "Multiple masters contend for bus and memory access; arbitration affects latency and throughput."
+    },
+    {
+      "id": "mcu-cache-line",
+      "label": "cache line alignment",
+      "grade": 3,
+      "category": "Timing and acquisition",
+      "aliases": [],
+      "description": "DMA buffer alignment matters when cache maintenance acts on entire cache lines."
+    },
+    {
+      "id": "mcu-cache-clean",
+      "label": "cache clean",
+      "grade": 3,
+      "category": "Timing and acquisition",
+      "aliases": [],
+      "description": "Writes dirty cache data to a lower memory level before a noncoherent DMA reads it."
+    },
+    {
+      "id": "mcu-cache-invalidate",
+      "label": "cache invalidate",
+      "grade": 3,
+      "category": "Timing and acquisition",
+      "aliases": [],
+      "description": "Discards cache lines to observe data written by noncoherent DMA; avoid discarding unrelated dirty data."
+    },
+    {
+      "id": "mcu-nocache",
+      "label": "non-cacheable memory",
+      "grade": 3,
+      "category": "Timing and acquisition",
+      "aliases": [],
+      "description": "A memory region configured without caching can simplify noncoherent DMA sharing at a performance cost."
+    },
+    {
+      "id": "mcu-i2c-recovery",
+      "label": "I2C bus recovery",
+      "grade": 3,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "bus clear"
+      ],
+      "description": "Diagnose stuck SDA/SCL and recover using the documented controller and device procedure."
+    },
+    {
+      "id": "mcu-stretch",
+      "label": "clock stretching",
+      "grade": 3,
+      "category": "Protocol and device mechanisms",
+      "aliases": [],
+      "description": "An I2C target can hold SCL low to delay further clocking, if supported by the controller."
+    },
+    {
+      "id": "mcu-uart-overrun",
+      "label": "UART overrun",
+      "grade": 3,
+      "category": "Protocol and device mechanisms",
+      "aliases": [],
+      "description": "Incoming data arrives before receive storage is drained."
+    },
+    {
+      "id": "mcu-baud-gen",
+      "label": "baud rate generator",
+      "grade": 2,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "baud divisor"
+      ],
+      "description": "Derives serial timing from a peripheral clock; actual bit rate depends on divisor and oversampling."
+    },
+    {
+      "id": "mcu-pio",
+      "label": "RP2040 PIO",
+      "grade": 3,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "programmable I/O"
+      ],
+      "description": "Programmable state machines implement precise digital protocols independently of the main CPU.",
+      "related_ids": [
+        "mcu-pio-sm",
+        "mcu-pio-side",
+        "mcu-pio-fifo"
+      ]
+    },
+    {
+      "id": "mcu-pio-sm",
+      "label": "PIO state machine",
+      "grade": 3,
+      "category": "Protocol and device mechanisms",
+      "aliases": [],
+      "description": "Runs a small instruction program with dedicated shift registers, FIFOs and timing controls.",
+      "related_ids": [
+        "mcu-pio",
+        "mcu-pio-side",
+        "mcu-pio-fifo"
+      ]
+    },
+    {
+      "id": "mcu-pio-side",
+      "label": "PIO side-set",
+      "grade": 4,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "side-set"
+      ],
+      "description": "Changes pins alongside instruction execution to generate precisely timed signals.",
+      "related_ids": [
+        "mcu-pio",
+        "mcu-pio-sm",
+        "mcu-pio-fifo"
+      ]
+    },
+    {
+      "id": "mcu-pio-fifo",
+      "label": "PIO FIFO",
+      "grade": 3,
+      "category": "Protocol and device mechanisms",
+      "aliases": [],
+      "description": "Buffers words between state machines and CPU or DMA.",
+      "related_ids": [
+        "mcu-pio",
+        "mcu-pio-sm",
+        "mcu-pio-side"
+      ]
+    },
+    {
+      "id": "mcu-rmt",
+      "label": "ESP32 RMT",
+      "grade": 3,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "remote control peripheral"
+      ],
+      "description": "Peripheral for hardware-timed pulse generation and capture on supported ESP32 variants."
+    },
+    {
+      "id": "mcu-ulp",
+      "label": "ESP32 ULP",
+      "grade": 4,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "ULP coprocessor"
+      ],
+      "description": "Supported low-power coprocessors perform limited work while the main processor sleeps."
+    },
+    {
+      "id": "mcu-ppi",
+      "label": "Nordic PPI",
+      "grade": 3,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "programmable peripheral interconnect"
+      ],
+      "description": "Routes peripheral events directly to tasks without a CPU interrupt on supported Nordic parts."
+    },
+    {
+      "id": "mcu-avr-harvard",
+      "label": "AVR Harvard architecture",
+      "grade": 3,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "Harvard architecture"
+      ],
+      "description": "Separate program and data address spaces affect instruction fetches and access to flash-resident constants."
+    },
+    {
+      "id": "mcu-progmem",
+      "label": "PROGMEM",
+      "grade": 3,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "pgm_read_byte"
+      ],
+      "description": "AVR-specific flash placement/access facilities useful for conserving SRAM."
+    },
+    {
+      "id": "mcu-arduino-core",
+      "label": "Arduino core",
+      "grade": 2,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "ArduinoCore",
+        "ArduinoCore-avr"
+      ],
+      "description": "Board-specific implementation of Arduino APIs, startup and build conventions.",
+      "related_ids": [
+        "mcu-board-def",
+        "mcu-sketch-build",
+        "mcu-variant-pins",
+        "mcu-isp"
+      ],
+      "notes": "**Start here:** inspect [ArduinoCore-avr](https://github.com/arduino/ArduinoCore-avr), especially `cores/arduino`, `variants`, `boards.txt` and `platform.txt`."
+    },
+    {
+      "id": "mcu-board-def",
+      "label": "Arduino board definition",
+      "grade": 2,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "boards.txt",
+        "platform.txt"
+      ],
+      "description": "Board and platform metadata select compilation, linking and upload recipes.",
+      "related_ids": [
+        "mcu-arduino-core",
+        "mcu-sketch-build",
+        "mcu-variant-pins",
+        "mcu-isp"
+      ]
+    },
+    {
+      "id": "mcu-sketch-build",
+      "label": "Arduino sketch build",
+      "grade": 2,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "Arduino CLI"
+      ],
+      "description": "Transforms sketches and library sources into a linked firmware image using platform recipes.",
+      "related_ids": [
+        "mcu-arduino-core",
+        "mcu-board-def",
+        "mcu-variant-pins",
+        "mcu-isp"
+      ]
+    },
+    {
+      "id": "mcu-variant-pins",
+      "label": "Arduino pin variant",
+      "grade": 3,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "pins_arduino.h"
+      ],
+      "description": "Maps logical Arduino pin numbers to device-specific ports and peripheral capabilities.",
+      "related_ids": [
+        "mcu-arduino-core",
+        "mcu-board-def",
+        "mcu-sketch-build",
+        "mcu-isp"
+      ]
+    },
+    {
+      "id": "mcu-fault-frame",
+      "label": "exception stack frame",
+      "grade": 4,
+      "category": "Reliability and runtime",
+      "aliases": [
+        "fault stack frame"
+      ],
+      "description": "Saved CPU state on exception entry can help identify the instruction associated with a fault."
+    },
+    {
+      "id": "mcu-hardfault",
+      "label": "HardFault",
+      "grade": 3,
+      "category": "Reliability and runtime",
+      "aliases": [
+        "HardFault_Handler"
+      ],
+      "description": "Cortex-M fault exception; inspect architecture-supported status registers and saved state."
+    },
+    {
+      "id": "mcu-cfsr",
+      "label": "CFSR",
+      "grade": 4,
+      "category": "Reliability and runtime",
+      "aliases": [
+        "configurable fault status register"
+      ],
+      "description": "Fault status bits on applicable Cortex-M cores distinguish classes of configurable faults."
+    },
+    {
+      "id": "mcu-reset-cause",
+      "label": "reset cause register",
+      "grade": 2,
+      "category": "Reliability and runtime",
+      "aliases": [
+        "reset reason"
+      ],
+      "description": "Retains information about reset sources when supported; capture before clearing flags."
+    },
+    {
+      "id": "mcu-wd-supervision",
+      "label": "watchdog supervision",
+      "grade": 3,
+      "category": "Reliability and runtime",
+      "aliases": [
+        "watchdog feeding"
+      ],
+      "description": "Feed only after verifying meaningful progress rather than blindly from a timer."
+    },
+    {
+      "id": "mcu-priority-inherit",
+      "label": "priority inheritance",
+      "grade": 3,
+      "category": "Reliability and runtime",
+      "aliases": [],
+      "description": "Temporarily raises a mutex owner's effective priority to reduce priority inversion."
+    },
+    {
+      "id": "mcu-flash-journal",
+      "label": "flash journal",
+      "grade": 3,
+      "category": "Reliability and runtime",
+      "aliases": [
+        "journaled configuration"
+      ],
+      "description": "Commit records with recovery semantics so interrupted writes do not destroy the last valid configuration."
+    },
+    {
+      "id": "mcu-boot-confirm",
+      "label": "firmware image confirmation",
+      "grade": 3,
+      "category": "Reliability and runtime",
+      "aliases": [
+        "MCUboot confirm",
+        "test confirm revert"
+      ],
+      "description": "A supported bootloader can test a new image and revert if it is not confirmed."
+    },
+    {
+      "id": "mcu-brownout",
+      "label": "brownout detection",
+      "grade": 2,
+      "category": "Reliability and runtime",
+      "aliases": [
+        "BOD"
+      ],
+      "description": "Detects supply voltage below an operating threshold; reset or recovery behavior is device-dependent."
+    },
+    {
+      "id": "mcu-renode",
+      "label": "Renode",
+      "grade": 2,
+      "category": "Reliability and runtime",
+      "aliases": [],
+      "description": "Firmware simulation framework with modeled platforms and peripherals; verify timing-sensitive behavior on actual hardware."
+    },
+    {
+      "id": "mcu-systick",
+      "label": "SysTick",
+      "grade": 2,
+      "category": "Reliability and runtime",
+      "aliases": [
+        "system tick timer"
+      ],
+      "description": "Cortex-M core timer commonly used for periodic interrupts and OS ticks."
+    }
+  ]
+}
