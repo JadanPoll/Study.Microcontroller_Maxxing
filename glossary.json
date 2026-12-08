@@ -235,7 +235,11 @@
         "mcu-arduino-core",
         "mcu-board-def",
         "mcu-sketch-build",
-        "mcu-variant-pins"
+        "mcu-variant-pins",
+        "mcu-survey-arduino-bootloader",
+        "mcu-survey-avrdude",
+        "mcu-survey-stk500",
+        "mcu-survey-intel-hex"
       ],
       "scope": "General"
     },
@@ -347,7 +351,8 @@
       "category": "Registers and clocks",
       "aliases": [
         "pin mux",
-        "alternate function"
+        "alternate function",
+        "alternate-function mode"
       ],
       "description": "Routes a physical pin to a selected peripheral signal rather than ordinary GPIO.",
       "scope": "General",
@@ -442,10 +447,17 @@
       "grade": 2,
       "category": "Timing and acquisition",
       "aliases": [
-        "PSC"
+        "PSC",
+        "prescaler"
       ],
       "description": "Divides a timer input clock to control counter frequency.",
-      "scope": "General"
+      "scope": "General",
+      "related_ids": [
+        "mcu-survey-timer-overflow",
+        "mcu-survey-counter-preload",
+        "mcu-survey-duty-cycle",
+        "mcu-survey-hardware-timer"
+      ]
     },
     {
       "id": "mcu-arr",
@@ -507,7 +519,8 @@
       "category": "Timing and acquisition",
       "aliases": [
         "sample time",
-        "ADC settling"
+        "ADC settling",
+        "acquisition duration"
       ],
       "description": "The sample capacitor must settle within the accuracy budget; source impedance and sampling time matter.",
       "related_ids": [
@@ -591,7 +604,12 @@
         "bus matrix"
       ],
       "description": "Multiple masters contend for bus and memory access; arbitration affects latency and throughput.",
-      "scope": "General"
+      "scope": "General",
+      "related_ids": [
+        "mcu-survey-stm32-ahb-bus-matrix",
+        "mcu-survey-apb1-apb2",
+        "mcu-survey-ahb-bus"
+      ]
     },
     {
       "id": "mcu-cache-line",
@@ -847,7 +865,12 @@
         "journaled configuration"
       ],
       "description": "Commit records with recovery semantics so interrupted writes do not destroy the last valid configuration.",
-      "scope": "General"
+      "scope": "General",
+      "related_ids": [
+        "mcu-survey-flash-endurance",
+        "mcu-survey-flash-eeprom-emulation",
+        "mcu-survey-data-retention"
+      ]
     },
     {
       "id": "mcu-boot-confirm",
@@ -891,6 +914,1243 @@
       ],
       "description": "Cortex-M core timer commonly used for periodic interrupts and OS ticks.",
       "scope": "Cortex-M"
+    },
+    {
+      "id": "mcu-survey-processor-core",
+      "label": "processor core",
+      "grade": 0,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "CPU core"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-program-memory",
+      "label": "program memory",
+      "grade": 1,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "instruction memory"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-data-memory",
+        "mcu-survey-memory-map",
+        "mcu-survey-harvard-architecture",
+        "mcu-survey-nor-flash",
+        "mcu-survey-execute-in-place"
+      ]
+    },
+    {
+      "id": "mcu-survey-data-memory",
+      "label": "data memory",
+      "grade": 1,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-program-memory",
+        "mcu-survey-memory-map",
+        "mcu-survey-harvard-architecture",
+        "mcu-survey-nor-flash",
+        "mcu-survey-execute-in-place"
+      ]
+    },
+    {
+      "id": "mcu-survey-on-chip-memory",
+      "label": "on-chip memory",
+      "grade": 1,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-memory-map",
+      "label": "memory map",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "memory mapping"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-program-memory",
+        "mcu-survey-data-memory",
+        "mcu-survey-harvard-architecture",
+        "mcu-survey-nor-flash",
+        "mcu-survey-execute-in-place"
+      ]
+    },
+    {
+      "id": "mcu-survey-harvard-architecture",
+      "label": "Harvard architecture",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-program-memory",
+        "mcu-survey-data-memory",
+        "mcu-survey-memory-map",
+        "mcu-survey-nor-flash",
+        "mcu-survey-execute-in-place"
+      ]
+    },
+    {
+      "id": "mcu-survey-von-neumann-architecture",
+      "label": "von Neumann architecture",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-modified-harvard-architecture",
+      "label": "modified Harvard architecture",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-fetch-decode-execute-cycle",
+      "label": "fetch-decode-execute cycle",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "fetch-execute cycle"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-register-file",
+      "label": "register file",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "general-purpose registers"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-instruction-set",
+      "label": "instruction set",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "instruction set architecture"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-cycles-per-instruction",
+      "label": "cycles per instruction",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "CPI"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-millions-of-instructions-per-second",
+      "label": "millions of instructions per second",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "MIPS"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-dhrystone-benchmark",
+      "label": "Dhrystone benchmark",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "DMIPS",
+        "DMIPS/MHz"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-coremark",
+      "label": "CoreMark",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-nor-flash",
+      "label": "NOR flash",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-program-memory",
+        "mcu-survey-data-memory",
+        "mcu-survey-memory-map",
+        "mcu-survey-harvard-architecture",
+        "mcu-survey-execute-in-place"
+      ]
+    },
+    {
+      "id": "mcu-survey-nand-flash",
+      "label": "NAND flash",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-fram",
+      "label": "FRAM",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "ferroelectric RAM"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-flash-endurance",
+      "label": "flash endurance",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "write/erase cycles"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-flash-eeprom-emulation",
+        "mcu-flash-journal",
+        "mcu-survey-data-retention"
+      ]
+    },
+    {
+      "id": "mcu-survey-data-retention",
+      "label": "data retention",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-flash-endurance",
+        "mcu-survey-flash-eeprom-emulation",
+        "mcu-flash-journal"
+      ]
+    },
+    {
+      "id": "mcu-survey-flash-eeprom-emulation",
+      "label": "flash EEPROM emulation",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "EEPROM emulation"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-flash-endurance",
+        "mcu-flash-journal",
+        "mcu-survey-data-retention"
+      ]
+    },
+    {
+      "id": "mcu-survey-read-while-write",
+      "label": "read-while-write",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "RWW"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-execute-in-place",
+      "label": "execute in place",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "XIP"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-program-memory",
+        "mcu-survey-data-memory",
+        "mcu-survey-memory-map",
+        "mcu-survey-harvard-architecture",
+        "mcu-survey-nor-flash"
+      ]
+    },
+    {
+      "id": "mcu-survey-memory-fragmentation",
+      "label": "memory fragmentation",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-stack-sizing",
+      "label": "stack sizing",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "stack size"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-optimization-level",
+      "label": "optimization level",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "-O0",
+        "-O3",
+        "-Os"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-cross-compilation",
+      "label": "cross-compilation",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "cross compiler"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-main-loop",
+      "label": "main loop",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-arduino-millis",
+        "mcu-survey-arduino-delay",
+        "mcu-survey-attachinterrupt"
+      ]
+    },
+    {
+      "id": "mcu-survey-firmware-integrity",
+      "label": "firmware integrity",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "firmware checksum"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-hardware-timer",
+      "label": "hardware timer",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "timers and counters"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-timer-overflow",
+        "mcu-psc",
+        "mcu-survey-counter-preload",
+        "mcu-survey-duty-cycle"
+      ]
+    },
+    {
+      "id": "mcu-survey-timer-overflow",
+      "label": "timer overflow",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-psc",
+        "mcu-survey-counter-preload",
+        "mcu-survey-duty-cycle",
+        "mcu-survey-hardware-timer"
+      ]
+    },
+    {
+      "id": "mcu-survey-counter-preload",
+      "label": "counter preload",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "initial count"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-timer-overflow",
+        "mcu-psc",
+        "mcu-survey-duty-cycle",
+        "mcu-survey-hardware-timer"
+      ]
+    },
+    {
+      "id": "mcu-survey-duty-cycle",
+      "label": "duty cycle",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-timer-overflow",
+        "mcu-psc",
+        "mcu-survey-counter-preload",
+        "mcu-survey-hardware-timer",
+        "mcu-survey-analogwrite",
+        "mcu-survey-analogread",
+        "mcu-survey-adc-resolution"
+      ]
+    },
+    {
+      "id": "mcu-survey-adc-resolution",
+      "label": "ADC resolution",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-analogwrite",
+        "mcu-survey-duty-cycle",
+        "mcu-survey-analogread"
+      ]
+    },
+    {
+      "id": "mcu-survey-sampling-rate",
+      "label": "sampling rate",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-internal-oscillator",
+      "label": "internal oscillator",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-external-oscillator",
+      "label": "external oscillator",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-bidirectional-i-o",
+      "label": "bidirectional I/O",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-floating-input",
+      "label": "floating input",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-edge-triggered-interrupt",
+      "label": "edge-triggered interrupt",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "interrupt triggering on edge transitions"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-wake-up-latency",
+      "label": "wake-up latency",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "wake-up time"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-dynamic-power-equation",
+      "label": "dynamic power equation",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-clock-scaling",
+      "label": "clock scaling",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "dynamic clock scaling"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-secure-boot",
+      "label": "secure boot",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-hardware-root-of-trust",
+      "label": "hardware root of trust",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "hardware root-of-trust"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-over-the-air-update",
+      "label": "over-the-air update",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "OTA firmware updates",
+        "OTA updates"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-device-provisioning",
+      "label": "device provisioning",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-usb-to-serial-bridge",
+      "label": "USB-to-serial bridge",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "USB-to-serial chip"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-logic-level-shifting",
+      "label": "logic level shifting",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "level shifter",
+        "level shifters"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-virtual-com-port",
+      "label": "virtual COM port",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "VCP"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-intel-hex",
+      "label": "Intel HEX",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "Intel HEX file"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-arduino-bootloader",
+        "mcu-survey-avrdude",
+        "mcu-survey-stk500",
+        "mcu-isp"
+      ]
+    },
+    {
+      "id": "mcu-survey-device-firmware-upgrade",
+      "label": "device firmware upgrade",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "USB DFU"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-usb-on-the-go",
+      "label": "USB On-The-Go",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "USB OTG"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-ethernet-mac",
+      "label": "Ethernet MAC",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-can-fd",
+      "label": "CAN FD",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "CAN-FD"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-i2s",
+      "label": "I2S",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "I²S"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-serial-audio-interface",
+      "label": "serial audio interface",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "SAI"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-quad-spi",
+      "label": "Quad-SPI",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "QSPI"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-dma-burst-mode",
+      "label": "DMA burst mode",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "burst modes"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-hardware-oversampling",
+      "label": "hardware oversampling",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-voltage-reference",
+      "label": "voltage reference",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-differential-adc",
+      "label": "differential ADC",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-neural-processing-unit",
+      "label": "neural processing unit",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "NPU"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-tinyml",
+      "label": "TinyML",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-heterogeneous-mcu-mpu-system",
+      "label": "heterogeneous MCU/MPU system",
+      "grade": 3,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "hybrid systems",
+        "dual-brain design"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-arduino-uno-r4",
+        "mcu-survey-renesas-ra4m1",
+        "mcu-survey-arduino-uno-q",
+        "mcu-survey-qualcomm-dragonwing"
+      ]
+    },
+    {
+      "id": "mcu-survey-misra-c",
+      "label": "MISRA C",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-micropython",
+      "label": "MicroPython",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-embedded-hal",
+      "label": "embedded-hal",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-freertos",
+      "label": "FreeRTOS",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-zephyr-rtos",
+      "label": "Zephyr RTOS",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "Zephyr"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-arm-none-eabi-gcc",
+      "label": "arm-none-eabi-gcc",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "arm-gcc"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-hardware-emulation",
+      "label": "hardware emulation",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-electromagnetic-interference",
+      "label": "electromagnetic interference",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [
+        "EMI"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-signal-integrity",
+      "label": "signal integrity",
+      "grade": 2,
+      "scope": "General",
+      "category": "Architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-cortex-m0",
+      "label": "Cortex-M0",
+      "grade": 1,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [
+        "Cortex-M0+"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-cortex-m3",
+      "label": "Cortex-M3",
+      "grade": 1,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-cortex-m4",
+      "label": "Cortex-M4",
+      "grade": 1,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [
+        "Cortex-M4F"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-cortex-m7",
+      "label": "Cortex-M7",
+      "grade": 1,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-cortex-m33",
+      "label": "Cortex-M33",
+      "grade": 1,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-cortex-m55",
+      "label": "Cortex-M55",
+      "grade": 1,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-cortex-m85",
+      "label": "Cortex-M85",
+      "grade": 1,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-thumb-2",
+      "label": "Thumb-2",
+      "grade": 3,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [
+        "Thumb instruction set"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-arm-trustzone",
+      "label": "Arm TrustZone",
+      "grade": 3,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [
+        "TrustZone"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-secure-and-non-secure-execution",
+      "label": "secure and non-secure execution",
+      "grade": 3,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [
+        "secure/non-secure execution domains"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-helium-vector-extensions",
+      "label": "Helium vector extensions",
+      "grade": 3,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [
+        "M-profile vector extension",
+        "MVE"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-survey-stm32n6",
+        "mcu-survey-neural-art-accelerator",
+        "mcu-survey-x-cube-ai"
+      ]
+    },
+    {
+      "id": "mcu-survey-branch-target-address-cache",
+      "label": "branch target address cache",
+      "grade": 3,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [
+        "BTAC"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-superscalar-pipeline",
+      "label": "superscalar pipeline",
+      "grade": 3,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-embedded-trace-macrocell",
+      "label": "Embedded Trace Macrocell",
+      "grade": 3,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [
+        "ETM"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-stm-stlink",
+        "mcu-survey-serial-wire-output",
+        "mcu-survey-j-link",
+        "mcu-survey-black-magic-probe"
+      ]
+    },
+    {
+      "id": "mcu-survey-serial-wire-output",
+      "label": "Serial Wire Output",
+      "grade": 3,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [
+        "SWO"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-stm-stlink",
+        "mcu-survey-embedded-trace-macrocell",
+        "mcu-survey-j-link",
+        "mcu-survey-black-magic-probe"
+      ]
+    },
+    {
+      "id": "mcu-survey-cmsis",
+      "label": "CMSIS",
+      "grade": 3,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-cmsis-dsp",
+      "label": "CMSIS-DSP",
+      "grade": 3,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-svd2rust",
+      "label": "svd2rust",
+      "grade": 3,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-j-link",
+      "label": "J-Link",
+      "grade": 2,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [
+        "SEGGER J-Link"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-stm-stlink",
+        "mcu-survey-serial-wire-output",
+        "mcu-survey-embedded-trace-macrocell",
+        "mcu-survey-black-magic-probe"
+      ]
+    },
+    {
+      "id": "mcu-survey-black-magic-probe",
+      "label": "Black Magic Probe",
+      "grade": 2,
+      "scope": "Cortex-M",
+      "category": "Core architecture",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller",
+      "related_ids": [
+        "mcu-stm-stlink",
+        "mcu-survey-serial-wire-output",
+        "mcu-survey-embedded-trace-macrocell",
+        "mcu-survey-j-link"
+      ]
+    },
+    {
+      "id": "mcu-survey-embedded-applications",
+      "label": "embedded applications",
+      "grade": 0,
+      "scope": "General",
+      "category": "Recognition and ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-real-time-control",
+      "label": "real-time control",
+      "grade": 0,
+      "scope": "General",
+      "category": "Recognition and ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-low-power-operation",
+      "label": "low-power operation",
+      "grade": 0,
+      "scope": "General",
+      "category": "Recognition and ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-development-board",
+      "label": "development board",
+      "grade": 0,
+      "scope": "General",
+      "category": "Recognition and ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-sensor-interfacing",
+      "label": "sensor interfacing",
+      "grade": 0,
+      "scope": "General",
+      "category": "Recognition and ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-actuator-control",
+      "label": "actuator control",
+      "grade": 0,
+      "scope": "General",
+      "category": "Recognition and ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-on-chip-resources",
+      "label": "on-chip resources",
+      "grade": 0,
+      "scope": "General",
+      "category": "Recognition and ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-peripheral-integration",
+      "label": "peripheral integration",
+      "grade": 0,
+      "scope": "General",
+      "category": "Recognition and ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-rapid-prototyping",
+      "label": "rapid prototyping",
+      "grade": 0,
+      "scope": "General",
+      "category": "Recognition and ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-8051",
+      "label": "8051",
+      "grade": 1,
+      "scope": "General",
+      "category": "Recognition and ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-pic-microcontrollers",
+      "label": "PIC microcontrollers",
+      "grade": 1,
+      "scope": "General",
+      "category": "Recognition and ecosystem",
+      "aliases": [
+        "PIC line",
+        "PIC architecture"
+      ],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-msp430",
+      "label": "MSP430",
+      "grade": 1,
+      "scope": "General",
+      "category": "Recognition and ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-ch32v",
+      "label": "CH32V",
+      "grade": 1,
+      "scope": "General",
+      "category": "Recognition and ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-tms1000",
+      "label": "TMS1000",
+      "grade": 1,
+      "scope": "General",
+      "category": "Recognition and ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-mask-rom",
+      "label": "mask ROM",
+      "grade": 1,
+      "scope": "General",
+      "category": "Recognition and ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
+    },
+    {
+      "id": "mcu-survey-eprom",
+      "label": "EPROM",
+      "grade": 2,
+      "scope": "General",
+      "category": "Recognition and ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Microcontroller"
     }
   ],
   "includes": [
@@ -957,5 +2217,8 @@
         "CMSIS"
       ]
     }
+  ],
+  "sources": [
+    "https://grokipedia.com/page/Microcontroller"
   ]
 }
