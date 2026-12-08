@@ -3,74 +3,44 @@
   "domain": "Embedded.Microcontrollers",
   "terms": [
     {
-      "id": "mcu-arduino",
-      "label": "Arduino",
-      "grade": 1,
-      "category": "Recognition",
-      "aliases": [],
-      "related_ids": [
-        "mcu-arduino-core",
-        "mcu-board-def",
-        "mcu-sketch-build",
-        "mcu-isp",
-        "mcu-variant-pins"
-      ]
-    },
-    {
-      "id": "mcu-stm32",
-      "label": "STM32",
-      "grade": 1,
-      "category": "Recognition",
-      "aliases": []
-    },
-    {
-      "id": "mcu-avr",
-      "label": "AVR",
-      "grade": 1,
-      "category": "Recognition",
-      "aliases": []
-    },
-    {
-      "id": "mcu-atmega",
-      "label": "ATmega",
-      "grade": 1,
-      "category": "Recognition",
-      "aliases": []
-    },
-    {
       "id": "mcu-cortex-m",
       "label": "Cortex-M",
       "grade": 1,
       "category": "Recognition",
-      "aliases": []
+      "aliases": [],
+      "scope": "Cortex-M"
     },
     {
       "id": "mcu-rp2040",
       "label": "RP2040",
       "grade": 1,
       "category": "Recognition",
-      "aliases": []
+      "aliases": [],
+      "scope": "RP2040"
     },
     {
       "id": "mcu-rp2350",
       "label": "RP2350",
       "grade": 1,
       "category": "Recognition",
-      "aliases": []
+      "aliases": [],
+      "scope": "RP2350"
     },
     {
       "id": "mcu-esp32",
       "label": "ESP32",
       "grade": 1,
       "category": "Recognition",
-      "aliases": []
+      "aliases": [],
+      "scope": "ESP32"
     },
     {
       "id": "mcu-nrf52",
       "label": "nRF52",
       "grade": 1,
       "category": "Recognition",
-      "aliases": []
+      "aliases": [],
+      "scope": "Nordic"
     },
     {
       "id": "mcu-mcu",
@@ -80,21 +50,24 @@
       "aliases": [
         "MCU",
         "microcontrollers"
-      ]
+      ],
+      "scope": "General"
     },
     {
       "id": "mcu-firmware",
       "label": "firmware",
       "grade": 0,
       "category": "Recognition",
-      "aliases": []
+      "aliases": [],
+      "scope": "General"
     },
     {
       "id": "mcu-baremetal",
       "label": "bare metal",
       "grade": 1,
       "category": "Recognition",
-      "aliases": []
+      "aliases": [],
+      "scope": "General"
     },
     {
       "id": "mcu-reset-handler",
@@ -110,7 +83,8 @@
         "mcu-vtor",
         "mcu-bss-init",
         "mcu-data-init"
-      ]
+      ],
+      "scope": "General"
     },
     {
       "id": "mcu-initial-sp",
@@ -126,7 +100,8 @@
         "mcu-vtor",
         "mcu-bss-init",
         "mcu-data-init"
-      ]
+      ],
+      "scope": "Cortex-M"
     },
     {
       "id": "mcu-vtor",
@@ -142,7 +117,8 @@
         "mcu-initial-sp",
         "mcu-bss-init",
         "mcu-data-init"
-      ]
+      ],
+      "scope": "Cortex-M"
     },
     {
       "id": "mcu-bss-init",
@@ -158,7 +134,8 @@
         "mcu-initial-sp",
         "mcu-vtor",
         "mcu-data-init"
-      ]
+      ],
+      "scope": "General"
     },
     {
       "id": "mcu-data-init",
@@ -174,7 +151,8 @@
         "mcu-initial-sp",
         "mcu-vtor",
         "mcu-bss-init"
-      ]
+      ],
+      "scope": "General"
     },
     {
       "id": "mcu-weak-handler",
@@ -185,7 +163,8 @@
         "weak symbol",
         "Default_Handler"
       ],
-      "description": "A default handler can be overridden at link time by a stronger definition; verify the linked symbol and vector slot."
+      "description": "A default handler can be overridden at link time by a stronger definition; verify the linked symbol and vector slot.",
+      "scope": "General"
     },
     {
       "id": "mcu-linker-map",
@@ -195,7 +174,8 @@
       "aliases": [
         "map file"
       ],
-      "description": "Shows placement of sections and symbols; useful for checking flash/RAM budgets and startup assumptions."
+      "description": "Shows placement of sections and symbols; useful for checking flash/RAM budgets and startup assumptions.",
+      "scope": "General"
     },
     {
       "id": "mcu-flash-wait",
@@ -205,7 +185,8 @@
       "aliases": [
         "flash latency"
       ],
-      "description": "Flash access may require extra cycles at higher clock frequencies; configure wait states per device voltage and frequency limits."
+      "description": "Flash access may require extra cycles at higher clock frequencies; configure wait states per device voltage and frequency limits.",
+      "scope": "General"
     },
     {
       "id": "mcu-rom-boot",
@@ -215,7 +196,8 @@
       "aliases": [
         "system bootloader"
       ],
-      "description": "Factory-provided boot code can accept firmware through supported interfaces without depending on application firmware."
+      "description": "Factory-provided boot code can accept firmware through supported interfaces without depending on application firmware.",
+      "scope": "General"
     },
     {
       "id": "mcu-flash-page",
@@ -225,7 +207,8 @@
       "aliases": [
         "page erase"
       ],
-      "description": "Flash erase granularity is typically larger than write granularity; preserve unrelated data when updating."
+      "description": "Flash erase granularity is typically larger than write granularity; preserve unrelated data when updating.",
+      "scope": "General"
     },
     {
       "id": "mcu-boot-pin",
@@ -235,7 +218,8 @@
       "aliases": [
         "BOOT0"
       ],
-      "description": "Board or chip strap sampled during boot to select a supported boot path."
+      "description": "Board or chip strap sampled during boot to select a supported boot path.",
+      "scope": "General"
     },
     {
       "id": "mcu-isp",
@@ -252,27 +236,8 @@
         "mcu-board-def",
         "mcu-sketch-build",
         "mcu-variant-pins"
-      ]
-    },
-    {
-      "id": "mcu-avr-fuses",
-      "label": "AVR fuse bits",
-      "grade": 3,
-      "category": "Programming and debug",
-      "aliases": [
-        "fuse bytes"
       ],
-      "description": "Nonvolatile configuration controls features such as clock selection, boot behavior and reset options; inspect the exact device documentation before programming."
-    },
-    {
-      "id": "mcu-updi",
-      "label": "UPDI",
-      "grade": 3,
-      "category": "Programming and debug",
-      "aliases": [
-        "unified program and debug interface"
-      ],
-      "description": "Single-wire programming/debug interface used by supported newer AVR devices."
+      "scope": "General"
     },
     {
       "id": "mcu-dap",
@@ -283,7 +248,8 @@
         "DAP",
         "CoreSight DAP"
       ],
-      "description": "Debug infrastructure that exposes access ports for memory and peripheral access on supported Arm devices."
+      "description": "Debug infrastructure that exposes access ports for memory and peripheral access on supported Arm devices.",
+      "scope": "Cortex-M"
     },
     {
       "id": "mcu-breakpoint",
@@ -293,7 +259,8 @@
       "aliases": [
         "FPB"
       ],
-      "description": "Hardware address comparators halt execution without modifying the target instruction."
+      "description": "Hardware address comparators halt execution without modifying the target instruction.",
+      "scope": "General"
     },
     {
       "id": "mcu-watchpoint",
@@ -303,7 +270,8 @@
       "aliases": [
         "DWT"
       ],
-      "description": "A debug comparator can trap selected data accesses; support varies by core."
+      "description": "A debug comparator can trap selected data accesses; support varies by core.",
+      "scope": "General"
     },
     {
       "id": "mcu-rmw",
@@ -316,8 +284,12 @@
       "description": "A read followed by modification and write can lose concurrent changes or mishandle side-effecting registers.",
       "related_ids": [
         "mcu-w1c",
-        "mcu-bsrr"
-      ]
+        "mcu-bsrr",
+        "mcu-gpio-mode",
+        "mcu-stm-afr",
+        "mcu-pinmux"
+      ],
+      "scope": "General"
     },
     {
       "id": "mcu-w1c",
@@ -332,22 +304,8 @@
         "mcu-rmw",
         "mcu-bsrr"
       ],
-      "notes": "**Investigation:** compare a direct write of the selected mask against a read-modify-write on a documented status register. Observe whether another pending flag is unintentionally cleared. Use a recoverable test board."
-    },
-    {
-      "id": "mcu-bsrr",
-      "label": "STM32 BSRR",
-      "grade": 3,
-      "category": "Registers and clocks",
-      "aliases": [
-        "BSRR",
-        "GPIOx_BSRR"
-      ],
-      "description": "GPIO bit set/reset register allows selected output bits to change without reading the output register first.",
-      "related_ids": [
-        "mcu-rmw",
-        "mcu-w1c"
-      ]
+      "notes": "**Investigation:** compare a direct write of the selected mask against a read-modify-write on a documented status register. Observe whether another pending flag is unintentionally cleared. Use a recoverable test board.",
+      "scope": "General"
     },
     {
       "id": "mcu-reserved",
@@ -357,7 +315,8 @@
       "aliases": [
         "reserved bits"
       ],
-      "description": "A register field with device-defined reserved behavior; follow prescribed reset and write masks."
+      "description": "A register field with device-defined reserved behavior; follow prescribed reset and write masks.",
+      "scope": "General"
     },
     {
       "id": "mcu-bit-band",
@@ -367,7 +326,8 @@
       "aliases": [
         "bit-band alias"
       ],
-      "description": "Some Cortex-M systems expose an alias region for individual bit accesses; not a universal Cortex-M feature."
+      "description": "Some Cortex-M systems expose an alias region for individual bit accesses; not a universal Cortex-M feature.",
+      "scope": "Cortex-M"
     },
     {
       "id": "mcu-clock-gate",
@@ -377,17 +337,8 @@
       "aliases": [
         "clock enable"
       ],
-      "description": "A peripheral may be inaccessible or inactive until its clock domain is enabled."
-    },
-    {
-      "id": "mcu-rcc",
-      "label": "RCC",
-      "grade": 3,
-      "category": "Registers and clocks",
-      "aliases": [
-        "reset and clock control"
-      ],
-      "description": "STM32 clock/reset controller; exact registers differ by family."
+      "description": "A peripheral may be inaccessible or inactive until its clock domain is enabled.",
+      "scope": "General"
     },
     {
       "id": "mcu-pinmux",
@@ -398,17 +349,14 @@
         "pin mux",
         "alternate function"
       ],
-      "description": "Routes a physical pin to a selected peripheral signal rather than ordinary GPIO."
-    },
-    {
-      "id": "mcu-gpio-mode",
-      "label": "GPIO mode register",
-      "grade": 2,
-      "category": "Registers and clocks",
-      "aliases": [
-        "MODER"
-      ],
-      "description": "Selects input, output, alternate function or analog modes on supported STM32 families."
+      "description": "Routes a physical pin to a selected peripheral signal rather than ordinary GPIO.",
+      "scope": "General",
+      "related_ids": [
+        "mcu-bsrr",
+        "mcu-gpio-mode",
+        "mcu-stm-afr",
+        "mcu-rmw"
+      ]
     },
     {
       "id": "mcu-nvic",
@@ -418,7 +366,8 @@
       "aliases": [
         "nested vectored interrupt controller"
       ],
-      "description": "Cortex-M interrupt controller providing enable, pending and priority state."
+      "description": "Cortex-M interrupt controller providing enable, pending and priority state.",
+      "scope": "Cortex-M"
     },
     {
       "id": "mcu-irq-priority",
@@ -428,7 +377,8 @@
       "aliases": [
         "IRQ priority"
       ],
-      "description": "Controls arbitration and preemption among interrupts; numeric ordering is architecture-specific."
+      "description": "Controls arbitration and preemption among interrupts; numeric ordering is architecture-specific.",
+      "scope": "General"
     },
     {
       "id": "mcu-priority-group",
@@ -438,7 +388,8 @@
       "aliases": [
         "PRIGROUP"
       ],
-      "description": "Divides implemented priority bits into preemption priority and subpriority where supported."
+      "description": "Divides implemented priority bits into preemption priority and subpriority where supported.",
+      "scope": "Cortex-M"
     },
     {
       "id": "mcu-tail-chain",
@@ -446,7 +397,8 @@
       "grade": 4,
       "category": "Interrupt machinery",
       "aliases": [],
-      "description": "Avoids a redundant unstack/restack sequence when servicing another pending exception."
+      "description": "Avoids a redundant unstack/restack sequence when servicing another pending exception.",
+      "scope": "Cortex-M"
     },
     {
       "id": "mcu-basepri",
@@ -454,7 +406,8 @@
       "grade": 4,
       "category": "Interrupt machinery",
       "aliases": [],
-      "description": "Priority threshold mask available on selected Cortex-M cores; does not mask every exception."
+      "description": "Priority threshold mask available on selected Cortex-M cores; does not mask every exception.",
+      "scope": "Cortex-M"
     },
     {
       "id": "mcu-primask",
@@ -462,7 +415,8 @@
       "grade": 3,
       "category": "Interrupt machinery",
       "aliases": [],
-      "description": "Masks configurable-priority exceptions on Cortex-M, not NMI or HardFault."
+      "description": "Masks configurable-priority exceptions on Cortex-M, not NMI or HardFault.",
+      "scope": "Cortex-M"
     },
     {
       "id": "mcu-irq-nest",
@@ -470,7 +424,8 @@
       "grade": 3,
       "category": "Interrupt machinery",
       "aliases": [],
-      "description": "A sufficiently high-priority interrupt can preempt an active lower-priority handler."
+      "description": "A sufficiently high-priority interrupt can preempt an active lower-priority handler.",
+      "scope": "General"
     },
     {
       "id": "mcu-isr-reentry",
@@ -478,7 +433,8 @@
       "grade": 3,
       "category": "Interrupt machinery",
       "aliases": [],
-      "description": "Shared state and calls must be safe under possible concurrent or nested interrupt execution."
+      "description": "Shared state and calls must be safe under possible concurrent or nested interrupt execution.",
+      "scope": "General"
     },
     {
       "id": "mcu-psc",
@@ -488,7 +444,8 @@
       "aliases": [
         "PSC"
       ],
-      "description": "Divides a timer input clock to control counter frequency."
+      "description": "Divides a timer input clock to control counter frequency.",
+      "scope": "General"
     },
     {
       "id": "mcu-arr",
@@ -498,7 +455,8 @@
       "aliases": [
         "ARR"
       ],
-      "description": "Defines a timer period or counter limit on applicable timers."
+      "description": "Defines a timer period or counter limit on applicable timers.",
+      "scope": "General"
     },
     {
       "id": "mcu-input-capture",
@@ -506,7 +464,8 @@
       "grade": 3,
       "category": "Timing and acquisition",
       "aliases": [],
-      "description": "Latches a timer count when an input edge occurs, enabling timestamp and pulse-width measurements."
+      "description": "Latches a timer count when an input edge occurs, enabling timestamp and pulse-width measurements.",
+      "scope": "General"
     },
     {
       "id": "mcu-output-compare",
@@ -514,7 +473,8 @@
       "grade": 3,
       "category": "Timing and acquisition",
       "aliases": [],
-      "description": "Triggers a hardware action when a counter reaches a compare value."
+      "description": "Triggers a hardware action when a counter reaches a compare value.",
+      "scope": "General"
     },
     {
       "id": "mcu-timer-trigger",
@@ -530,9 +490,15 @@
       "related_ids": [
         "mcu-dma-circular",
         "mcu-double-buffer",
-        "mcu-adc-acquisition"
+        "mcu-adc-acquisition",
+        "mcu-stm-trgo",
+        "mcu-stm-adc-extsel",
+        "mcu-stm-adc-regular",
+        "mcu-dmamux",
+        "mcu-stm-dma-req"
       ],
-      "notes": "**Demonstration:** timer → ADC → DMA → consumer. Sweep sample rate and consumer delay; compare measured sample timing with a software-triggered baseline."
+      "notes": "**Demonstration:** timer → ADC → DMA → consumer. Sweep sample rate and consumer delay; compare measured sample timing with a software-triggered baseline.",
+      "scope": "General"
     },
     {
       "id": "mcu-adc-acquisition",
@@ -548,7 +514,8 @@
         "mcu-timer-trigger",
         "mcu-dma-circular",
         "mcu-double-buffer"
-      ]
+      ],
+      "scope": "General"
     },
     {
       "id": "mcu-adc-overrun",
@@ -556,17 +523,8 @@
       "grade": 3,
       "category": "Timing and acquisition",
       "aliases": [],
-      "description": "A new conversion can overwrite or lose a previous result before it is consumed, depending on device behavior."
-    },
-    {
-      "id": "mcu-dmamux",
-      "label": "DMAMUX",
-      "grade": 4,
-      "category": "Timing and acquisition",
-      "aliases": [
-        "DMA multiplexer"
-      ],
-      "description": "Routes peripheral DMA requests to DMA channels on supported devices."
+      "description": "A new conversion can overwrite or lose a previous result before it is consumed, depending on device behavior.",
+      "scope": "General"
     },
     {
       "id": "mcu-dma-circular",
@@ -580,8 +538,14 @@
       "related_ids": [
         "mcu-timer-trigger",
         "mcu-double-buffer",
-        "mcu-adc-acquisition"
-      ]
+        "mcu-adc-acquisition",
+        "mcu-stm-trgo",
+        "mcu-stm-adc-extsel",
+        "mcu-stm-adc-regular",
+        "mcu-dmamux",
+        "mcu-stm-dma-req"
+      ],
+      "scope": "General"
     },
     {
       "id": "mcu-double-buffer",
@@ -595,8 +559,12 @@
       "related_ids": [
         "mcu-timer-trigger",
         "mcu-dma-circular",
-        "mcu-adc-acquisition"
-      ]
+        "mcu-adc-acquisition",
+        "mcu-stm-dma-ht-tc",
+        "mcu-half-transfer",
+        "mcu-stm-dma-ndtr"
+      ],
+      "scope": "General"
     },
     {
       "id": "mcu-half-transfer",
@@ -606,7 +574,13 @@
       "aliases": [
         "DMA half transfer"
       ],
-      "description": "Signals completion of part of a buffer so the consumer can begin processing."
+      "description": "Signals completion of part of a buffer so the consumer can begin processing.",
+      "scope": "General",
+      "related_ids": [
+        "mcu-stm-dma-ht-tc",
+        "mcu-stm-dma-ndtr",
+        "mcu-double-buffer"
+      ]
     },
     {
       "id": "mcu-bus-arbitration",
@@ -616,7 +590,8 @@
       "aliases": [
         "bus matrix"
       ],
-      "description": "Multiple masters contend for bus and memory access; arbitration affects latency and throughput."
+      "description": "Multiple masters contend for bus and memory access; arbitration affects latency and throughput.",
+      "scope": "General"
     },
     {
       "id": "mcu-cache-line",
@@ -624,7 +599,8 @@
       "grade": 3,
       "category": "Timing and acquisition",
       "aliases": [],
-      "description": "DMA buffer alignment matters when cache maintenance acts on entire cache lines."
+      "description": "DMA buffer alignment matters when cache maintenance acts on entire cache lines.",
+      "scope": "General"
     },
     {
       "id": "mcu-cache-clean",
@@ -632,7 +608,14 @@
       "grade": 3,
       "category": "Timing and acquisition",
       "aliases": [],
-      "description": "Writes dirty cache data to a lower memory level before a noncoherent DMA reads it."
+      "description": "Writes dirty cache data to a lower memory level before a noncoherent DMA reads it.",
+      "scope": "General",
+      "related_ids": [
+        "mcu-cache-invalidate",
+        "mcu-stm-scb-clean",
+        "mcu-stm-scb-invalidate",
+        "mcu-stm-mpu-dma"
+      ]
     },
     {
       "id": "mcu-cache-invalidate",
@@ -640,7 +623,14 @@
       "grade": 3,
       "category": "Timing and acquisition",
       "aliases": [],
-      "description": "Discards cache lines to observe data written by noncoherent DMA; avoid discarding unrelated dirty data."
+      "description": "Discards cache lines to observe data written by noncoherent DMA; avoid discarding unrelated dirty data.",
+      "scope": "General",
+      "related_ids": [
+        "mcu-cache-clean",
+        "mcu-stm-scb-clean",
+        "mcu-stm-scb-invalidate",
+        "mcu-stm-mpu-dma"
+      ]
     },
     {
       "id": "mcu-nocache",
@@ -648,7 +638,8 @@
       "grade": 3,
       "category": "Timing and acquisition",
       "aliases": [],
-      "description": "A memory region configured without caching can simplify noncoherent DMA sharing at a performance cost."
+      "description": "A memory region configured without caching can simplify noncoherent DMA sharing at a performance cost.",
+      "scope": "General"
     },
     {
       "id": "mcu-i2c-recovery",
@@ -658,7 +649,8 @@
       "aliases": [
         "bus clear"
       ],
-      "description": "Diagnose stuck SDA/SCL and recover using the documented controller and device procedure."
+      "description": "Diagnose stuck SDA/SCL and recover using the documented controller and device procedure.",
+      "scope": "General"
     },
     {
       "id": "mcu-stretch",
@@ -666,7 +658,8 @@
       "grade": 3,
       "category": "Protocol and device mechanisms",
       "aliases": [],
-      "description": "An I2C target can hold SCL low to delay further clocking, if supported by the controller."
+      "description": "An I2C target can hold SCL low to delay further clocking, if supported by the controller.",
+      "scope": "General"
     },
     {
       "id": "mcu-uart-overrun",
@@ -674,7 +667,8 @@
       "grade": 3,
       "category": "Protocol and device mechanisms",
       "aliases": [],
-      "description": "Incoming data arrives before receive storage is drained."
+      "description": "Incoming data arrives before receive storage is drained.",
+      "scope": "General"
     },
     {
       "id": "mcu-baud-gen",
@@ -684,7 +678,8 @@
       "aliases": [
         "baud divisor"
       ],
-      "description": "Derives serial timing from a peripheral clock; actual bit rate depends on divisor and oversampling."
+      "description": "Derives serial timing from a peripheral clock; actual bit rate depends on divisor and oversampling.",
+      "scope": "General"
     },
     {
       "id": "mcu-pio",
@@ -699,7 +694,8 @@
         "mcu-pio-sm",
         "mcu-pio-side",
         "mcu-pio-fifo"
-      ]
+      ],
+      "scope": "RP2040"
     },
     {
       "id": "mcu-pio-sm",
@@ -712,7 +708,8 @@
         "mcu-pio",
         "mcu-pio-side",
         "mcu-pio-fifo"
-      ]
+      ],
+      "scope": "RP2040"
     },
     {
       "id": "mcu-pio-side",
@@ -727,7 +724,8 @@
         "mcu-pio",
         "mcu-pio-sm",
         "mcu-pio-fifo"
-      ]
+      ],
+      "scope": "RP2040"
     },
     {
       "id": "mcu-pio-fifo",
@@ -740,7 +738,8 @@
         "mcu-pio",
         "mcu-pio-sm",
         "mcu-pio-side"
-      ]
+      ],
+      "scope": "RP2040"
     },
     {
       "id": "mcu-rmt",
@@ -750,7 +749,8 @@
       "aliases": [
         "remote control peripheral"
       ],
-      "description": "Peripheral for hardware-timed pulse generation and capture on supported ESP32 variants."
+      "description": "Peripheral for hardware-timed pulse generation and capture on supported ESP32 variants.",
+      "scope": "ESP32"
     },
     {
       "id": "mcu-ulp",
@@ -760,7 +760,8 @@
       "aliases": [
         "ULP coprocessor"
       ],
-      "description": "Supported low-power coprocessors perform limited work while the main processor sleeps."
+      "description": "Supported low-power coprocessors perform limited work while the main processor sleeps.",
+      "scope": "ESP32"
     },
     {
       "id": "mcu-ppi",
@@ -770,94 +771,8 @@
       "aliases": [
         "programmable peripheral interconnect"
       ],
-      "description": "Routes peripheral events directly to tasks without a CPU interrupt on supported Nordic parts."
-    },
-    {
-      "id": "mcu-avr-harvard",
-      "label": "AVR Harvard architecture",
-      "grade": 3,
-      "category": "Protocol and device mechanisms",
-      "aliases": [
-        "Harvard architecture"
-      ],
-      "description": "Separate program and data address spaces affect instruction fetches and access to flash-resident constants."
-    },
-    {
-      "id": "mcu-progmem",
-      "label": "PROGMEM",
-      "grade": 3,
-      "category": "Protocol and device mechanisms",
-      "aliases": [
-        "pgm_read_byte"
-      ],
-      "description": "AVR-specific flash placement/access facilities useful for conserving SRAM."
-    },
-    {
-      "id": "mcu-arduino-core",
-      "label": "Arduino core",
-      "grade": 2,
-      "category": "Protocol and device mechanisms",
-      "aliases": [
-        "ArduinoCore",
-        "ArduinoCore-avr"
-      ],
-      "description": "Board-specific implementation of Arduino APIs, startup and build conventions.",
-      "related_ids": [
-        "mcu-board-def",
-        "mcu-sketch-build",
-        "mcu-variant-pins",
-        "mcu-isp"
-      ],
-      "notes": "**Start here:** inspect [ArduinoCore-avr](https://github.com/arduino/ArduinoCore-avr), especially `cores/arduino`, `variants`, `boards.txt` and `platform.txt`."
-    },
-    {
-      "id": "mcu-board-def",
-      "label": "Arduino board definition",
-      "grade": 2,
-      "category": "Protocol and device mechanisms",
-      "aliases": [
-        "boards.txt",
-        "platform.txt"
-      ],
-      "description": "Board and platform metadata select compilation, linking and upload recipes.",
-      "related_ids": [
-        "mcu-arduino-core",
-        "mcu-sketch-build",
-        "mcu-variant-pins",
-        "mcu-isp"
-      ]
-    },
-    {
-      "id": "mcu-sketch-build",
-      "label": "Arduino sketch build",
-      "grade": 2,
-      "category": "Protocol and device mechanisms",
-      "aliases": [
-        "Arduino CLI"
-      ],
-      "description": "Transforms sketches and library sources into a linked firmware image using platform recipes.",
-      "related_ids": [
-        "mcu-arduino-core",
-        "mcu-board-def",
-        "mcu-variant-pins",
-        "mcu-isp"
-      ]
-    },
-    {
-      "id": "mcu-variant-pins",
-      "label": "Arduino pin variant",
-      "grade": 3,
-      "category": "Protocol and device mechanisms",
-      "aliases": [
-        "pins_arduino.h"
-      ],
-      "description": "Maps logical Arduino pin numbers to device-specific ports and peripheral capabilities.",
-      "related_ids": [
-        "mcu-arduino-core",
-        "mcu-board-def",
-        "mcu-sketch-build",
-        "mcu-isp"
-      ]
+      "description": "Routes peripheral events directly to tasks without a CPU interrupt on supported Nordic parts.",
+      "scope": "Nordic"
     },
     {
       "id": "mcu-fault-frame",
@@ -867,7 +782,8 @@
       "aliases": [
         "fault stack frame"
       ],
-      "description": "Saved CPU state on exception entry can help identify the instruction associated with a fault."
+      "description": "Saved CPU state on exception entry can help identify the instruction associated with a fault.",
+      "scope": "Cortex-M"
     },
     {
       "id": "mcu-hardfault",
@@ -877,7 +793,8 @@
       "aliases": [
         "HardFault_Handler"
       ],
-      "description": "Cortex-M fault exception; inspect architecture-supported status registers and saved state."
+      "description": "Cortex-M fault exception; inspect architecture-supported status registers and saved state.",
+      "scope": "Cortex-M"
     },
     {
       "id": "mcu-cfsr",
@@ -887,7 +804,8 @@
       "aliases": [
         "configurable fault status register"
       ],
-      "description": "Fault status bits on applicable Cortex-M cores distinguish classes of configurable faults."
+      "description": "Fault status bits on applicable Cortex-M cores distinguish classes of configurable faults.",
+      "scope": "Cortex-M"
     },
     {
       "id": "mcu-reset-cause",
@@ -897,7 +815,8 @@
       "aliases": [
         "reset reason"
       ],
-      "description": "Retains information about reset sources when supported; capture before clearing flags."
+      "description": "Retains information about reset sources when supported; capture before clearing flags.",
+      "scope": "General"
     },
     {
       "id": "mcu-wd-supervision",
@@ -907,7 +826,8 @@
       "aliases": [
         "watchdog feeding"
       ],
-      "description": "Feed only after verifying meaningful progress rather than blindly from a timer."
+      "description": "Feed only after verifying meaningful progress rather than blindly from a timer.",
+      "scope": "General"
     },
     {
       "id": "mcu-priority-inherit",
@@ -915,7 +835,8 @@
       "grade": 3,
       "category": "Reliability and runtime",
       "aliases": [],
-      "description": "Temporarily raises a mutex owner's effective priority to reduce priority inversion."
+      "description": "Temporarily raises a mutex owner's effective priority to reduce priority inversion.",
+      "scope": "General"
     },
     {
       "id": "mcu-flash-journal",
@@ -925,7 +846,8 @@
       "aliases": [
         "journaled configuration"
       ],
-      "description": "Commit records with recovery semantics so interrupted writes do not destroy the last valid configuration."
+      "description": "Commit records with recovery semantics so interrupted writes do not destroy the last valid configuration.",
+      "scope": "General"
     },
     {
       "id": "mcu-boot-confirm",
@@ -936,7 +858,8 @@
         "MCUboot confirm",
         "test confirm revert"
       ],
-      "description": "A supported bootloader can test a new image and revert if it is not confirmed."
+      "description": "A supported bootloader can test a new image and revert if it is not confirmed.",
+      "scope": "General"
     },
     {
       "id": "mcu-brownout",
@@ -946,7 +869,8 @@
       "aliases": [
         "BOD"
       ],
-      "description": "Detects supply voltage below an operating threshold; reset or recovery behavior is device-dependent."
+      "description": "Detects supply voltage below an operating threshold; reset or recovery behavior is device-dependent.",
+      "scope": "General"
     },
     {
       "id": "mcu-renode",
@@ -954,7 +878,8 @@
       "grade": 2,
       "category": "Reliability and runtime",
       "aliases": [],
-      "description": "Firmware simulation framework with modeled platforms and peripherals; verify timing-sensitive behavior on actual hardware."
+      "description": "Firmware simulation framework with modeled platforms and peripherals; verify timing-sensitive behavior on actual hardware.",
+      "scope": "General"
     },
     {
       "id": "mcu-systick",
@@ -964,7 +889,73 @@
       "aliases": [
         "system tick timer"
       ],
-      "description": "Cortex-M core timer commonly used for periodic interrupts and OS ticks."
+      "description": "Cortex-M core timer commonly used for periodic interrupts and OS ticks.",
+      "scope": "Cortex-M"
+    }
+  ],
+  "includes": [
+    {
+      "scope": "Arduino",
+      "name": "Arduino",
+      "path": "glossary.Arduino.json",
+      "anchors": [
+        "Arduino",
+        "ArduinoCore",
+        "ArduinoCore-avr",
+        "Arduino CLI",
+        "arduino-cli",
+        "AVR",
+        "ATmega",
+        "avrdude",
+        "UPDI",
+        "PROGMEM"
+      ],
+      "recognition": [
+        "boards.txt",
+        "platform.txt",
+        "sketch",
+        "ICSP",
+        "bootloader"
+      ]
+    },
+    {
+      "scope": "STMicroelectronics",
+      "name": "STMicroelectronics · STM32",
+      "path": "glossary.STMicroelectronics.json",
+      "anchors": [
+        "STMicroelectronics",
+        "STM32",
+        "STM32Cube",
+        "STM32CubeH7",
+        "STM32CubeF4",
+        "STM32CubeG4",
+        "STM32CubeMX",
+        "STM32CubeIDE",
+        "STM32CubeProgrammer",
+        "STM32H7",
+        "STM32F4",
+        "STM32G4",
+        "STM32F103",
+        "STM32H743",
+        "stm32h7xx-hal-driver",
+        "stm32cube-mcu-component",
+        "ST-LINK",
+        "DMAMUX",
+        "BSRR",
+        "HAL_ADC_Start_DMA"
+      ],
+      "recognition": [
+        "RCC",
+        "HAL",
+        "LL driver",
+        "TRGO",
+        "NVIC",
+        "GPIO",
+        "ADC",
+        "DMA",
+        "timer",
+        "CMSIS"
+      ]
     }
   ]
 }
