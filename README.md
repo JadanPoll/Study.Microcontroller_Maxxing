@@ -10,3 +10,5 @@ Rather than cloning a bunch of repos I try to do what is actually interesting ab
 | [Jetson](Jetson/) | Embedded Linux, accelerated sensing and Isaac robotics; related SoC work rather than microcontroller firmware. |
 
 Add device families when a concrete investigation warrants them, not merely to populate the repository.
+
+[glossary.json](glossary.json) — canonical graded microcontroller vocabulary, explanations, related concepts and investigation notes, loaded on demand by [Neural Coactivation](https://github.com/JadanPoll/Frontier.Intelligence_OS). Keep stable term IDs; grades 0–1 support recognition, 2–4 prioritize operational activation, and 5 denotes specialist material. General embedded vocabulary remains in FKEN; own device-specific mechanisms here.
