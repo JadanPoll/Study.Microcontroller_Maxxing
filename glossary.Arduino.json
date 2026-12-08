@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "domain": "Embedded.Microcontrollers.Arduino",
+  "terms": [
+    {
+      "id": "mcu-arduino",
+      "label": "Arduino",
+      "grade": 1,
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "mcu-arduino-core",
+        "mcu-board-def",
+        "mcu-sketch-build",
+        "mcu-isp",
+        "mcu-variant-pins"
+      ],
+      "scope": "Arduino"
+    },
+    {
+      "id": "mcu-avr",
+      "label": "AVR",
+      "grade": 1,
+      "category": "Recognition",
+      "aliases": [],
+      "scope": "AVR"
+    },
+    {
+      "id": "mcu-atmega",
+      "label": "ATmega",
+      "grade": 1,
+      "category": "Recognition",
+      "aliases": [],
+      "scope": "AVR"
+    },
+    {
+      "id": "mcu-avr-fuses",
+      "label": "AVR fuse bits",
+      "grade": 3,
+      "category": "Programming and debug",
+      "aliases": [
+        "fuse bytes"
+      ],
+      "description": "Nonvolatile configuration controls features such as clock selection, boot behavior and reset options; inspect the exact device documentation before programming.",
+      "scope": "AVR"
+    },
+    {
+      "id": "mcu-updi",
+      "label": "UPDI",
+      "grade": 3,
+      "category": "Programming and debug",
+      "aliases": [
+        "unified program and debug interface"
+      ],
+      "description": "Single-wire programming/debug interface used by supported newer AVR devices.",
+      "scope": "AVR"
+    },
+    {
+      "id": "mcu-avr-harvard",
+      "label": "AVR Harvard architecture",
+      "grade": 3,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "Harvard architecture"
+      ],
+      "description": "Separate program and data address spaces affect instruction fetches and access to flash-resident constants.",
+      "scope": "AVR"
+    },
+    {
+      "id": "mcu-progmem",
+      "label": "PROGMEM",
+      "grade": 3,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "pgm_read_byte"
+      ],
+      "description": "AVR-specific flash placement/access facilities useful for conserving SRAM.",
+      "scope": "AVR"
+    },
+    {
+      "id": "mcu-arduino-core",
+      "label": "Arduino core",
+      "grade": 2,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "ArduinoCore",
+        "ArduinoCore-avr"
+      ],
+      "description": "Board-specific implementation of Arduino APIs, startup and build conventions.",
+      "related_ids": [
+        "mcu-board-def",
+        "mcu-sketch-build",
+        "mcu-variant-pins",
+        "mcu-isp"
+      ],
+      "notes": "**Start here:** inspect [ArduinoCore-avr](https://github.com/arduino/ArduinoCore-avr), especially `cores/arduino`, `variants`, `boards.txt` and `platform.txt`.",
+      "scope": "Arduino"
+    },
+    {
+      "id": "mcu-board-def",
+      "label": "Arduino board definition",
+      "grade": 2,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "boards.txt",
+        "platform.txt"
+      ],
+      "description": "Board and platform metadata select compilation, linking and upload recipes.",
+      "related_ids": [
+        "mcu-arduino-core",
+        "mcu-sketch-build",
+        "mcu-variant-pins",
+        "mcu-isp"
+      ],
+      "scope": "Arduino"
+    },
+    {
+      "id": "mcu-sketch-build",
+      "label": "Arduino sketch build",
+      "grade": 2,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "Arduino CLI"
+      ],
+      "description": "Transforms sketches and library sources into a linked firmware image using platform recipes.",
+      "related_ids": [
+        "mcu-arduino-core",
+        "mcu-board-def",
+        "mcu-variant-pins",
+        "mcu-isp"
+      ],
+      "scope": "Arduino"
+    },
+    {
+      "id": "mcu-variant-pins",
+      "label": "Arduino pin variant",
+      "grade": 3,
+      "category": "Protocol and device mechanisms",
+      "aliases": [
+        "pins_arduino.h"
+      ],
+      "description": "Maps logical Arduino pin numbers to device-specific ports and peripheral capabilities.",
+      "related_ids": [
+        "mcu-arduino-core",
+        "mcu-board-def",
+        "mcu-sketch-build",
+        "mcu-isp"
+      ],
+      "scope": "Arduino"
+    }
+  ]
+}
