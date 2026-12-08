@@ -77,7 +77,8 @@
       "grade": 3,
       "category": "Protocol and device mechanisms",
       "aliases": [
-        "Harvard architecture"
+        "Harvard architecture",
+        "modified Harvard architecture"
       ],
       "description": "Separate program and data address spaces affect instruction fetches and access to flash-resident constants.",
       "scope": "AVR",
@@ -141,7 +142,8 @@
       "category": "Protocol and device mechanisms",
       "aliases": [
         "boards.txt",
-        "platform.txt"
+        "platform.txt",
+        "board properties"
       ],
       "description": "Board and platform metadata select compilation, linking and upload recipes.",
       "related_ids": [
@@ -165,7 +167,8 @@
       "grade": 2,
       "category": "Protocol and device mechanisms",
       "aliases": [
-        "Arduino CLI"
+        "Arduino CLI",
+        "sketch build process"
       ],
       "description": "Transforms sketches and library sources into a linked firmware image using platform recipes.",
       "related_ids": [
@@ -176,7 +179,10 @@
         "mcu-arduino-fqbn",
         "mcu-arduino-recipe",
         "mcu-arduino-sketchpreprocess",
-        "mcu-arduino-libraryresolution"
+        "mcu-arduino-libraryresolution",
+        "mcu-survey-arduino-platform-package",
+        "mcu-survey-library-properties",
+        "mcu-survey-arduino-architecture-compatibility"
       ],
       "scope": "Arduino"
     },
@@ -186,14 +192,20 @@
       "grade": 3,
       "category": "Protocol and device mechanisms",
       "aliases": [
-        "pins_arduino.h"
+        "pins_arduino.h",
+        "variant files",
+        "pin mapping"
       ],
       "description": "Maps logical Arduino pin numbers to device-specific ports and peripheral capabilities.",
       "related_ids": [
         "mcu-arduino-core",
         "mcu-board-def",
         "mcu-sketch-build",
-        "mcu-isp"
+        "mcu-isp",
+        "mcu-survey-pinmode",
+        "mcu-survey-digitalread",
+        "mcu-survey-digitalwrite",
+        "mcu-survey-input-pullup"
       ],
       "scope": "Arduino"
     },
@@ -827,7 +839,9 @@
       "grade": 1,
       "scope": "Arduino",
       "category": "Recognition and platform",
-      "aliases": []
+      "aliases": [
+        "Board Manager"
+      ]
     },
     {
       "id": "mcu-arduino-librarymanager",
@@ -878,7 +892,10 @@
         "mcu-sketch-build",
         "mcu-arduino-fqbn",
         "mcu-arduino-sketchpreprocess",
-        "mcu-arduino-libraryresolution"
+        "mcu-arduino-libraryresolution",
+        "mcu-survey-arduino-platform-package",
+        "mcu-survey-library-properties",
+        "mcu-survey-arduino-architecture-compatibility"
       ],
       "notes": "**Probe:** compile an Uno sketch with verbose output; trace its FQBN through boards.txt, platform.txt, compiler commands, linker and upload recipe. Change one board setting and identify which properties and commands change."
     },
@@ -1026,6 +1043,796 @@
         "mcu-avr-fuses",
         "mcu-avr-boot-section"
       ]
+    },
+    {
+      "id": "mcu-survey-wiring-framework",
+      "label": "Wiring framework",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [
+        "Wiring platform"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-uno-r4",
+      "label": "Arduino Uno R4",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [
+        "UNO R4 Minima",
+        "UNO R4 WiFi"
+      ],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-survey-renesas-ra4m1",
+        "mcu-survey-arduino-uno-q",
+        "mcu-survey-qualcomm-dragonwing",
+        "mcu-survey-heterogeneous-mcu-mpu-system"
+      ]
+    },
+    {
+      "id": "mcu-survey-arduino-uno-q",
+      "label": "Arduino UNO Q",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-survey-arduino-uno-r4",
+        "mcu-survey-renesas-ra4m1",
+        "mcu-survey-qualcomm-dragonwing",
+        "mcu-survey-heterogeneous-mcu-mpu-system"
+      ]
+    },
+    {
+      "id": "mcu-survey-arduino-due",
+      "label": "Arduino Due",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-zero",
+      "label": "Arduino Zero",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-mkr",
+      "label": "Arduino MKR",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [
+        "MKR series",
+        "MKR WiFi 1010"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-portenta",
+      "label": "Arduino Portenta",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [
+        "Portenta H7"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-giga-r1-wifi",
+      "label": "Arduino GIGA R1 WiFi",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-nano-esp32",
+      "label": "Arduino Nano ESP32",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-nano-33-ble",
+      "label": "Arduino Nano 33 BLE",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [
+        "Nano 33 BLE Sense"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-nano-33-iot",
+      "label": "Arduino Nano 33 IoT",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-samd21",
+      "label": "SAMD21",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-sam3x8e",
+      "label": "SAM3X8E",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-renesas-ra4m1",
+      "label": "Renesas RA4M1",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-survey-arduino-uno-r4",
+        "mcu-survey-arduino-uno-q",
+        "mcu-survey-qualcomm-dragonwing",
+        "mcu-survey-heterogeneous-mcu-mpu-system"
+      ]
+    },
+    {
+      "id": "mcu-survey-qualcomm-dragonwing",
+      "label": "Qualcomm Dragonwing",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [
+        "QRB2210"
+      ],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-survey-arduino-uno-r4",
+        "mcu-survey-renesas-ra4m1",
+        "mcu-survey-arduino-uno-q",
+        "mcu-survey-heterogeneous-mcu-mpu-system"
+      ]
+    },
+    {
+      "id": "mcu-survey-atmega16u2",
+      "label": "ATmega16U2",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-ch340",
+      "label": "CH340",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-ftdi",
+      "label": "FTDI",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-nodemcu",
+      "label": "NodeMCU",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-teensy",
+      "label": "Teensy",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [
+        "Teensyduino"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-esp8266-arduino-core",
+      "label": "ESP8266 Arduino Core",
+      "grade": 1,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-shield-specification",
+      "label": "Arduino shield specification",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [
+        "Uno headers",
+        "Uno pin compatibility"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-pass-through-header",
+      "label": "pass-through header",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [
+        "passthrough headers"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-vin-pin",
+      "label": "VIN pin",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-ethernet-shield",
+      "label": "Arduino Ethernet Shield",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [
+        "Wiznet W5500"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-motor-shield",
+      "label": "Arduino Motor Shield",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [
+        "Motor Shield Rev3"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-atecc508a",
+      "label": "ATECC508A",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-nina-w102",
+      "label": "NINA-W102",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Hardware ecosystem",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-setup",
+      "label": "setup()",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [
+        "Arduino setup"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-loop",
+      "label": "loop()",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [
+        "Arduino loop"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-pinmode",
+      "label": "pinMode",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-survey-digitalread",
+        "mcu-survey-digitalwrite",
+        "mcu-survey-input-pullup",
+        "mcu-variant-pins"
+      ]
+    },
+    {
+      "id": "mcu-survey-digitalwrite",
+      "label": "digitalWrite",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-survey-pinmode",
+        "mcu-survey-digitalread",
+        "mcu-survey-input-pullup",
+        "mcu-variant-pins"
+      ]
+    },
+    {
+      "id": "mcu-survey-digitalread",
+      "label": "digitalRead",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-survey-pinmode",
+        "mcu-survey-digitalwrite",
+        "mcu-survey-input-pullup",
+        "mcu-variant-pins"
+      ]
+    },
+    {
+      "id": "mcu-survey-analogread",
+      "label": "analogRead",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-survey-analogwrite",
+        "mcu-survey-duty-cycle",
+        "mcu-survey-adc-resolution"
+      ]
+    },
+    {
+      "id": "mcu-survey-analogwrite",
+      "label": "analogWrite",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-survey-duty-cycle",
+        "mcu-survey-analogread",
+        "mcu-survey-adc-resolution"
+      ]
+    },
+    {
+      "id": "mcu-survey-input-pullup",
+      "label": "INPUT_PULLUP",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-survey-pinmode",
+        "mcu-survey-digitalread",
+        "mcu-survey-digitalwrite",
+        "mcu-variant-pins"
+      ]
+    },
+    {
+      "id": "mcu-survey-led-builtin",
+      "label": "LED_BUILTIN",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-delay",
+      "label": "Arduino delay",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [
+        "delay()"
+      ],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-survey-arduino-millis",
+        "mcu-survey-main-loop",
+        "mcu-survey-attachinterrupt"
+      ]
+    },
+    {
+      "id": "mcu-survey-arduino-millis",
+      "label": "Arduino millis",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [
+        "millis()"
+      ],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-survey-arduino-delay",
+        "mcu-survey-main-loop",
+        "mcu-survey-attachinterrupt"
+      ]
+    },
+    {
+      "id": "mcu-survey-arduino-serial",
+      "label": "Arduino Serial",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [
+        "Serial.print",
+        "Serial.println"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-serial-plotter",
+      "label": "Serial Plotter",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-attachinterrupt",
+      "label": "attachInterrupt",
+      "grade": 3,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-survey-arduino-millis",
+        "mcu-survey-arduino-delay",
+        "mcu-survey-main-loop"
+      ]
+    },
+    {
+      "id": "mcu-survey-arduino-yield",
+      "label": "Arduino yield",
+      "grade": 3,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [
+        "yield()"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-wire-library",
+      "label": "Wire library",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [
+        "Wire.h"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-servo-library",
+      "label": "Servo library",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduinojson",
+      "label": "ArduinoJson",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-library-properties",
+      "label": "library.properties",
+      "grade": 3,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-sketch-build",
+        "mcu-arduino-recipe",
+        "mcu-survey-arduino-platform-package",
+        "mcu-survey-arduino-architecture-compatibility"
+      ]
+    },
+    {
+      "id": "mcu-survey-automatic-prototype-generation",
+      "label": "automatic prototype generation",
+      "grade": 3,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [
+        "generated prototypes"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-cloud",
+      "label": "Arduino Cloud",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [
+        "Arduino IoT Cloud",
+        "Arduino Cloud Editor"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-app-lab",
+      "label": "Arduino App Lab",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-cloud-thing",
+      "label": "Arduino Cloud Thing",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-edge-impulse",
+      "label": "Edge Impulse",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-tensorflow-lite-micro",
+      "label": "TensorFlow Lite Micro",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-executorch",
+      "label": "ExecuTorch",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-wokwi",
+      "label": "Wokwi",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-tinkercad-circuits",
+      "label": "Tinkercad Circuits",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-fritzing",
+      "label": "Fritzing",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-platform-package",
+      "label": "Arduino platform package",
+      "grade": 3,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [
+        "hardware core"
+      ],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-sketch-build",
+        "mcu-arduino-recipe",
+        "mcu-survey-library-properties",
+        "mcu-survey-arduino-architecture-compatibility"
+      ]
+    },
+    {
+      "id": "mcu-survey-arduino-core-library",
+      "label": "Arduino core library",
+      "grade": 3,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-architecture-compatibility",
+      "label": "Arduino architecture compatibility",
+      "grade": 3,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [
+        "supported architectures"
+      ],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-sketch-build",
+        "mcu-arduino-recipe",
+        "mcu-survey-arduino-platform-package",
+        "mcu-survey-library-properties"
+      ]
+    },
+    {
+      "id": "mcu-survey-avr-gcc",
+      "label": "AVR-GCC",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [
+        "avr-gcc"
+      ],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-arduino-bootloader",
+      "label": "Arduino bootloader",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-survey-avrdude",
+        "mcu-survey-stk500",
+        "mcu-isp",
+        "mcu-survey-intel-hex"
+      ]
+    },
+    {
+      "id": "mcu-survey-stk500",
+      "label": "STK500",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-survey-arduino-bootloader",
+        "mcu-survey-avrdude",
+        "mcu-isp",
+        "mcu-survey-intel-hex"
+      ]
+    },
+    {
+      "id": "mcu-survey-avrdude",
+      "label": "avrdude",
+      "grade": 2,
+      "scope": "Arduino",
+      "category": "Runtime and tooling",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino",
+      "related_ids": [
+        "mcu-survey-arduino-bootloader",
+        "mcu-survey-stk500",
+        "mcu-isp",
+        "mcu-survey-intel-hex"
+      ]
+    },
+    {
+      "id": "mcu-survey-atmega8",
+      "label": "ATmega8",
+      "grade": 1,
+      "scope": "AVR",
+      "category": "Architecture and device families",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-atmega2560",
+      "label": "ATmega2560",
+      "grade": 1,
+      "scope": "AVR",
+      "category": "Architecture and device families",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-8-bit-avr",
+      "label": "8-bit AVR",
+      "grade": 2,
+      "scope": "AVR",
+      "category": "Architecture and device families",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-avr-interrupt-vector",
+      "label": "AVR interrupt vector",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "Architecture and device families",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-avr-program-memory",
+      "label": "AVR program memory",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "Architecture and device families",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
+    },
+    {
+      "id": "mcu-survey-avr-flash-self-programming",
+      "label": "AVR flash self-programming",
+      "grade": 3,
+      "scope": "AVR",
+      "category": "Architecture and device families",
+      "aliases": [],
+      "source": "https://grokipedia.com/page/Arduino"
     }
   ],
   "sources": [
@@ -1037,6 +1844,7 @@
     "https://docs.arduino.cc/arduino-cli/sketch-build-process",
     "https://docs.arduino.cc/arduino-cli/package_index_json-specification/",
     "https://docs.arduino.cc/arduino-cli/sketch-project-file/",
-    "https://docs.arduino.cc/learn/starting-guide/getting-started-arduino"
+    "https://docs.arduino.cc/learn/starting-guide/getting-started-arduino",
+    "https://grokipedia.com/page/Arduino"
   ]
 }
